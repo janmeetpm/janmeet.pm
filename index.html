@@ -1,1296 +1,621 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>janmeet singh makkar — ai pm who makes ai assistants reliable enough to ship</title>
-<meta name="description" content="Founding AI product manager at Nugget. I own the parts of a conversational AI agent that decide whether it works: whether it follows the rules, how fast it answers, what a conversation costs, and how well it has been tested.">
-<meta property="og:title" content="Janmeet Singh Makkar — AI PM, enterprise agent platforms">
-<meta property="og:description" content="The four questions that decide whether an AI assistant is ready for real customers: does it follow the rules, is it fast, what does a conversation cost, how well is it tested. Founding PM, AI at Nugget.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janmeet Singh Makkar | AI product manager for agents, from the harness to the evals</title>
+<meta name="description" content="Founding PM at a stealth startup building a proactive AI agent for personal finance that can use a computer on your behalf. Before that, founding AI PM at Nugget inside Eternal.">
+<meta property="og:title" content="Janmeet Singh Makkar | AI product manager for agents, from the harness to the evals">
+<meta property="og:description" content="Founding PM at a stealth startup building a proactive AI agent for personal finance that can use a computer on your behalf. Before that, founding AI PM at Nugget inside Eternal.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://janmeet.pm">
 <meta property="og:image" content="https://janmeet.pm/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Terminal window: ai pm building enterprise agent platforms that survive production. Founding PM, AI at Nugget.">
+<meta property="og:image:alt" content="Janmeet Singh Makkar, beside six clothbound volumes with gold titles.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://janmeet.pm">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Albert+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-/* ===================== TOKENS ===================== */
-:root{
-  --disp:'Martian Mono',ui-monospace,monospace;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-  --sans:'IBM Plex Sans',system-ui,sans-serif;
-  --col:860px;
-  --pad:clamp(16px,4vw,26px);
-  --hair:1px;
-  /* the built-in CSS easings are too weak to read at these durations */
-  --ease-out:cubic-bezier(.23,1,.32,1);
-  --ease-drawer:cubic-bezier(.32,.72,0,1);
-  /* every pressable surface shares one press transform, so a tap on the nav,
-     the fold rule and the contact rows all feel like the same gesture */
-  --press:scale(.985);
-}
-html[data-theme="dark"]{
-  --bg:#111010;
-  --bg-2:#181615;
-  --panel:#1B1918;
-  --ink:#EDE7DC;
-  --mid:#9A9287;
-  --dim:#837C71; /* two steps up: the backdrop shows through the pane, so micro-labels sit on a lifted, varying surface */
-  --line:#2E2A27;
-  --line-2:#3D3833;
-  --amber:#F0A93B;
-  --amber-dim:#8A6425;
-  --alert:#E4633C;
-  --ok:#8FA76B;
-  --inv-ink:#141210;
-  --glow:rgba(240,169,59,.30);
-  --glow-strong:rgba(240,169,59,.55);
-  --sheen-1:rgba(255,255,255,.045);
-  --sheen-2:rgba(255,255,255,0);
-  --sheen-h1:rgba(240,169,59,.16);
-  --sheen-h2:rgba(240,169,59,.02);
-  /* backdrop: translucent surfaces over the photograph */
-  --img-a:.40;                    /* the photograph's own opacity */
-  --pane-top:rgba(17,16,16,.68);  /* reading pane at the masthead */
-  --pane-bot:rgba(17,16,16,.62);  /* ...and at the contact block: clearer, so the wash reads through the centre */
-  --bar-a:rgba(17,16,16,.90);     /* sticky chrome / nav / statusline */
-  --bg-2-a:rgba(24,22,21,.42);
-  --wash-top:rgba(255,255,255,.04);
-  --wash-bot:rgba(0,0,0,.60);
-  --grain:.055;
-}
-html[data-theme="light"]{
-  --bg:#EFEBE1;
-  --bg-2:#E7E2D6;
-  --panel:#F6F3EB;
-  --ink:#181510;
-  --mid:#5A544A;
-  --dim:#6F685C; /* deepened — see the note on --amber below */
-  --line:#D2CCBD;
-  --line-2:#BFB8A6;
-  /* This was #9A5D06 until the backdrop landed. Holding AA on small mono
-     labels while the reading pane itself darkens on scroll needs two steps
-     deeper: at #9A5D06 the pane can vary ~0 levels before amber breaks
-     4.5:1, at #8A5205 ~7 levels (invisible), at #7E4A04 ~18 levels and
-     amber still holds 4.5:1. The scroll-varying centre column is paid for
-     in accent saturation. Do not "restore" this without also flattening
-     --pane-top/--pane-bot. */
-  --amber:#7E4A04;
-  --amber-dim:#C79B57;
-  --alert:#B33A17;
-  --ok:#5C7238;
-  --inv-ink:#F6F3EB;
-  --glow:rgba(154,93,6,.30);
-  --glow-strong:rgba(154,93,6,.52);
-  --sheen-1:rgba(0,0,0,.035);
-  --sheen-2:rgba(0,0,0,0);
-  --sheen-h1:rgba(154,93,6,.13);
-  --sheen-h2:rgba(154,93,6,.015);
-  /* backdrop */
-  --img-a:.70;                     /* the photograph carries the margins; the pane holds the text */
-  --pane-top:rgba(239,235,225,.90);
-  --pane-bot:rgba(239,235,225,.80);
-  --bar-a:rgba(239,235,225,.92);
-  --bg-2-a:rgba(231,226,214,.55);
-  --wash-top:rgba(255,255,255,.12);
-  --wash-bot:rgba(0,0,0,.30);
-  --grain:.05;
-}
-
-/* ===================== BACKDROP =====================
-   Three layers under the chrome, the way a translucent terminal sits over a
-   desktop picture:
-
-   .bg              fixed, viewport-sized: the photograph, at --img-a.
-   .wash            absolute, the height of the whole document: black-to-clear,
-                    light at the masthead, dark by the contact block, so
-                    scrolling down dims the picture behind the text.
-   .frame::before   absolute, document height: the reading pane, which gets
-                    *clearer* toward the bottom so the darkening reads through
-                    the centre column and not only in the margins.
-
-   .bg is fixed, so the page scrolls past it — that parallax is what makes the
-   translucency read as depth rather than as a flat tint. It also means the
-   photograph's own top-to-bottom composition is a VIEWPORT effect: the horizon
-   sits at the same screen height at every scroll position. The scroll-driven
-   darkening is .wash's job, not the picture's.
-
-   bg-grey.jpg is greyscale (one accent colour on this site, and a colour cast
-   would be a second) and deliberately flattened into a 62–206 grey band, 53–219
-   after JPEG. That band is not cosmetic: the pane composites over whatever the
-   picture does, so a real black or a real white behind it would take text
-   contrast with it. Worst case measured over the band — light ink 11.2:1, mid
-   4.6:1, micro-labels 3.4:1, accent 4.5:1; dark 11.3 / 4.5 / 3.4 / 6.9:1.
-   Replace the image only through the same preparation, and re-check those.
-
-   These three gradients are decoration on static content, which the interactive
-   -surfaces-only rule below does not cover. Owner's call; see DESIGN.md. */
-.bg{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:url("bg-grey.jpg") center center / cover no-repeat;
-  opacity:var(--img-a);
-}
-.wash{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--wash-top) 0%,var(--wash-bot) 100%)}
-/* grain, kept near-invisible: it only stops the ramp banding on wide screens */
-.wash::after{
-  content:'';position:absolute;inset:0;opacity:var(--grain);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--ink);position:relative;
-  font-family:var(--sans);font-size:15.5px;line-height:1.6;font-weight:300;
-  -webkit-font-smoothing:antialiased;
+:root{
+ --stone:#e4e4df;--ink:#1b2b30;--quiet:#455355;--gilt:#f4dfae;
+ --sheet:#f4f5f1;--serif:"EB Garamond",Garamond,Georgia,serif;
+ --sans:"Albert Sans","Helvetica Neue",Arial,sans-serif;
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='167' height='177'%3E%3Cfilter id='grain'%3E%3CfeTurbulence baseFrequency='.83' numOctaves='3' stitchTiles='stitch' type='fractalNoise'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.1' intercept='-.55'/%3E%3CfeFuncG type='linear' slope='2.1' intercept='-.55'/%3E%3CfeFuncB type='linear' slope='2.1' intercept='-.55'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath filter='url(%23grain)' d='M0 0h167v177H0z' fill='%23fff'/%3E%3C/svg%3E");
 }
-a{color:inherit}
-::selection{background:var(--amber);color:var(--inv-ink)}
-:focus-visible{outline:1px solid var(--amber);outline-offset:2px}
-button{font:inherit}
+html{scroll-padding-top:36px;scrollbar-color:#63716f var(--stone)}
+body{margin:0;background:var(--stone);color:var(--ink);font:500 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100svh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(119deg,#f5f5f1 0%,#efefeb 27%,#dedfda 72%,#d2d4ce 100%)}
+body.reading{background:var(--sheet)}
+body.reading:before{display:none}
+a,button{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+button,summary{cursor:pointer}
+button{background:none;border:0;font:inherit;padding:0}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid #734424;outline-offset:5px}
+::selection{background:#244248;color:white}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.029em;text-wrap:balance}
+[hidden],html:not(.ready) .enhanced{display:none!important}
+header,main{width:min(86%,1340px);margin:auto}
+header,.maker,header>nav,summary,.byline,.back,footer,.extras{display:flex;align-items:center}
+header{justify-content:space-between;min-height:110px;position:relative;z-index:2}
+header>nav{gap:clamp(22px,3.25vw,52px)}
+header a,summary,.back,aside nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.maker{gap:22px}
+.imprint{width:53px;height:auto}
+.contents{position:relative}
+summary{list-style:none;gap:8px}
+summary::-webkit-details-marker{display:none}
+.contents[open] summary svg{transform:rotate(180deg)}
+.contents nav{position:absolute;right:0;top:100%;padding:20px 30px;background:var(--sheet);width:300px;max-height:min(75svh,640px);overflow:auto;box-shadow:0 12px 34px #1927262b}
+.contents nav div{margin-top:20px;color:var(--quiet)}
+#collection{display:grid;grid-template-columns:45% 51%;gap:4%;align-items:center;min-height:calc(100svh - 110px);padding:5vh 0 12vh}
+.author{padding-bottom:4%}
+h1{font-size:clamp(54px,6.4vw,96px);line-height:.95;letter-spacing:-.035em;word-spacing:.03em;margin-left:-.035em}
+.author p{font:400 clamp(17px,1.35vw,21px)/1.51 var(--sans);max-width:39ch;text-wrap:pretty}
+.author .role{font:italic 400 clamp(21px,1.83vw,30px)/1.24 var(--serif);letter-spacing:-.012em;margin:30px 0 20px}
+.byline{gap:clamp(17px,2.3vw,36px);margin-top:28px;flex-wrap:wrap}
+.byline a{padding:9px 0}
+.author a,.extras a,footer a{text-decoration-color:#566361}
+.author a:hover,.extras a:hover,footer a:hover{text-decoration-thickness:2px}
+figure{position:relative;width:100%;max-width:min(74vh,680px);justify-self:end;container-type:inline-size}
+.library{position:relative;display:flex;align-items:end;height:91cqw;isolation:isolate;margin-inline:1%;background:linear-gradient(transparent 22%,#171d1e 22%)}
+.library:before,.library:after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.library:before{bottom:0;left:1%;width:98%;height:81%;box-shadow:1.7cqw 3.2cqw 4.5cqw #39382d4a,.5cqw .95cqw 1.1cqw #1b1e1b59}
+.library:after{bottom:-.5cqw;left:-2%;width:110%;height:4cqw;background:radial-gradient(ellipse,#29271f91,transparent 70%);filter:blur(4px)}
+figcaption{text-align:center;margin-top:5.4cqw;font:italic 400 clamp(17px,1.4vw,22px) var(--serif);color:#394548}
+.ocean{--dye:#253c4b}.wine{--dye:#572f38}.pine{--dye:#27423d}
+.book{display:block;flex:var(--thickness);height:var(--height);position:relative;z-index:1;touch-action:manipulation;text-decoration:none}
+.book:nth-child(1){--thickness:1.05;--height:97%}
+.book:nth-child(2){--thickness:.9;--height:92%}
+.book:nth-child(3){--thickness:1.12;--height:100%}
+.book:nth-child(4){--thickness:.85;--height:94%}
+.book:nth-child(5){--thickness:1.04;--height:97.5%}
+.book:nth-child(6){--thickness:1;--height:91%}
+.book:focus-visible{z-index:2;outline-color:white;box-shadow:0 0 0 8px #233938}
+.cloth{
+ position:relative;background-color:var(--dye);color:var(--gilt);isolation:isolate;
+ background-image:linear-gradient(103deg,#ffffff08 10%,transparent 46%,#00000012);
+ box-shadow:inset 0 1px 1px #ffffff4f,inset 0 -2px 2px #0007;
+}
+.cloth:before,.cloth:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1}
+.cloth:before{
+ background-image:repeating-linear-gradient(90deg,#0005 0 1px,transparent 1px 2px),repeating-linear-gradient(0deg,#fff5 0 1px,transparent 1px 2px),var(--grain);
+ background-blend-mode:normal;mix-blend-mode:soft-light;opacity:.70;
+}
+.spine{width:100%;height:100%;display:flex;align-items:center;flex-direction:column;border-radius:5% 6% 5% 5% / .9% .8% .7% .8%;text-shadow:0 -1px 1px #130e05d6,0 1px .5px #f9e7bc38}
+.spine:after{
+ background:linear-gradient(90deg,#000c,#0004 2.4%,#fff1 5.4%,transparent 7%,#ffffff19 14%,#ffffff08 27%,transparent 41%,#00000009 61%,#0002 78%,#0005 90%,#0007 94%,#fff1 96%,#0009 98%,#000c),linear-gradient(#0006,#fff1 .55%,transparent 2%,transparent 96%,#0003 99.5%,#0009);
+}
+.number{font:400 3.4cqw var(--serif);margin-top:5.1cqw;line-height:1}
+.stamp{writing-mode:vertical-rl;font:500 4.95cqw/1 var(--serif);white-space:nowrap;letter-spacing:-.005em;word-spacing:.032em;margin-top:6.6cqw}
+.die{display:block;width:9.9cqw;margin:auto 0 5.7cqw;filter:drop-shadow(0 1px .4px #100b075c)}
+@media(hover:hover){
+ .book:hover{z-index:2}
+ .book:hover .spine{transform:translateY(-1.15%)}
+ .spine{transition:transform .35s cubic-bezier(.2,.7,.22,1)}
+}
+.chapter{display:grid;grid-template-columns:24% 65%;gap:7%;padding:70px 0 120px;align-items:start}
+aside{position:sticky;top:40px;align-self:start}
+.back{gap:10px}
+.folio{font:italic 400 23px var(--serif);color:var(--dye);margin-top:34px}
+aside nav{margin-top:22px;font-size:16px;line-height:1.3;color:var(--quiet)}
+aside nav [aria-current]{color:var(--ink);text-decoration:underline;font-weight:600}
+.page{max-width:680px;min-width:0;font:400 23px/1.53 var(--serif);font-variant-numeric:lining-nums}
+h2{font-size:clamp(46px,5.3vw,80px);margin-bottom:48px}
+h2:focus{outline:none}
+h3,.page p.intro{font:500 clamp(28px,2.5vw,38px)/1.13 var(--serif);letter-spacing:-.022em}
+.page p.intro{font-style:italic;font-weight:400;font-size:1.18em;line-height:1.32}
+.page p+p,.page h3+p,.page .stat{margin-top:14px}
+.page .cross{margin-top:36px}
+.page article>h3+b{display:block}
+.page article,.page article+.intro,#notes,.page .cross{margin-top:52px}
+.page h2+article{margin-top:0}
+.page h3+article,#notes article{margin-top:30px}
+.page :is(time,.stat,.extras,.cross),.page article> b,.caption,footer{display:block;font:500 16px/1.5 var(--sans);color:var(--quiet)}
+.page article> b,.page time{margin:8px 0}
+.page ul{padding-left:1.1em}
+.page li+li{margin-top:.6em}
+.page a:hover{text-decoration-thickness:2px}
+.page strong,.page b{font-weight:600}
+.page .extras,footer{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px}
+footer{margin-top:80px;justify-content:space-between}
+#meter{font-family:var(--sans)}
+#meter .intro{font-style:normal}
+.controls,.budget h3,.budget li,.scale{display:flex;justify-content:space-between;align-items:baseline}
+.controls{font-size:17px;margin:30px 0 15px;align-items:center}
+.controls button{min-height:44px;font-weight:500}
+.controls button+button{margin-left:22px}
+.controls button[aria-pressed=true]{text-decoration:underline;text-underline-offset:7px;font-weight:600}
+.run{padding:10px 23px;background:var(--ink);color:white}
+.run:hover{background:#354c51}
+.budget{font:400 17px/1.5 var(--sans);font-variant-numeric:tabular-nums;margin:24px 0}
+.budget h3{font:500 18px var(--sans)}
+.budget h3 span{font:400 44px var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.measure{position:relative;margin:22px 0 28px}
+.graduation{height:19px;background:repeating-linear-gradient(to right,#475858 0 1px,transparent 1px 25%),repeating-linear-gradient(to right,#475858 0 1px,transparent 1px 8.33333%) bottom/100% 13px no-repeat,repeating-linear-gradient(to right,#65706e 0 1px,transparent 1px 1.666667%) bottom/100% 6px no-repeat;border-right:1px solid}
+.bars{display:flex;height:6px;margin:4px 0 6px}
+.bars i{background:#243c49}
+.bars i:nth-child(even){background:#83928e}
+.arm{position:absolute;top:-6px;height:40px}
+.arm i{position:absolute;right:-1px;width:2px;height:100%;background:#734424}
+.arm i:before{content:"";position:absolute;left:-3px;top:-1px;border:4px solid transparent;border-top:6px solid #734424}
+.scale{font-size:14px;position:relative;height:22px}
+.scale span{position:absolute;transform:translateX(-50%)}
+.scale span:first-child{transform:none}
+.scale span:nth-child(2){left:25%}.scale span:nth-child(3){left:50%}.scale span:nth-child(4){left:75%}.scale span:last-child{right:0;transform:none}
+.budget ol{padding:0;margin:0}
+.budget li[data-active]{color:#683b1f;font-weight:600}
+.caption{font-size:15px}
+@media(max-width:940px){
+ header,main{width:90%}.byline{font-size:15px;gap:16px}
+ .author .role{margin:18px 0 16px}.author p{font-size:16px}
+ .chapter{grid-template-columns:25% 68%}
+}
+@media(max-width:780px){
+ header,main{width:min(87%,540px)}
+ header{min-height:78px}
+ .maker span,header>nav>a:nth-child(2){display:none}
+ header>nav{gap:20px;font-size:15px}
+ .imprint{width:38px}
+ #collection{display:block;padding:34px 0 48px;min-height:0}
+ .author{padding:0}
+ h1{font-size:clamp(48px,13.7vw,76px)}
+ .author p{max-width:46ch;line-height:1.45}
+ .author .role{font-size:clamp(18px,4.98vw,24px);margin:18px 0 12px}
+ .byline{margin-top:12px;gap:4.7vw}
+ figure{margin:46px auto 0;max-width:460px}
+ .stamp{font-size:max(16px,5.17cqw)}
+ .number{font-size:max(14px,3.8cqw)}
+ figcaption{margin-top:8cqw}
+ .chapter{display:block;padding:24px 0 65px}
+ aside{position:static;display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+ aside nav{display:none}
+ .folio{margin:0;font-size:19px}
+ .page{font-size:21px}
+ h2{margin-bottom:30px}
+ .page article{margin-top:36px}
+ .controls{font-size:16px}
+ .run{padding:8px 16px}
+ .budget{font-size:16px}
+ .budget h3 span{font-size:36px}
+}
+@media(max-width:360px){.library{height:105cqw}.byline{gap:12px;font-size:14px}header>nav{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.book:hover .spine{transform:none}}
 
-/* ===================== FRAME ===================== */
-/* No flat fill: the frame's background is the pane ramp, which runs the same
-   direction as the wash (light .90 -> .80, dark .68 -> .62). The reading
-   surface therefore shifts 15-18 levels between the masthead and the contact
-   block instead of sitting still. */
-.frame{max-width:var(--col);margin:0 auto;border-left:var(--hair) solid var(--line);border-right:var(--hair) solid var(--line);min-height:100vh;background:none;position:relative;z-index:1}
-.frame::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--pane-top) 0%,var(--pane-bot) 100%)}
-@media (max-width:900px){.frame{border-left:0;border-right:0}}
+/* A cloth board, a spine at right angles to it, and the paper underneath. */
+.opening{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.veil{position:absolute;inset:0;background:var(--sheet)}
+.binding,.board,.leaf,.lining{position:absolute;inset:0;transform-origin:left center}
+.binding,.board{transform-style:preserve-3d}
+.binding{container-type:inline-size}
+.binding .spine{position:absolute;top:0;left:0;transform:translateX(-100%) rotateY(-90deg);transform-origin:right center;transition:none;backface-visibility:hidden}
+.cover,.lining{position:absolute;inset:0;backface-visibility:hidden}
+.cover{transform:translateZ(.3px);display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:15% 10% 10%;text-align:center;font:400 9.5cqw/1.02 var(--serif);text-wrap:balance;letter-spacing:-.024em;text-shadow:0 -1px 1px #120f0abb;box-shadow:inset 0 1px 1px #fff4,2px 5px 12px #0e151740}
+.cover:after{background:linear-gradient(90deg,#0005,#fff2 1%,transparent 3%,#0004 4%,#fff1 5%,transparent 6%)}
+.cover .die{width:43%;margin:0}
+.cover small{font:400 4.7cqw var(--serif);letter-spacing:0}
+.lining{transform-origin:center;transform:rotateY(180deg) translateZ(.3px);background:linear-gradient(90deg,#e8e8dc 72%,#cccec5);box-shadow:inset 0 0 0 5px var(--dye)}
+.leaf{background:linear-gradient(90deg,#b9bcb0,#efefe5 6%,var(--sheet));box-shadow:0 16px 45px #16252640,inset -3px -2px 0 #d3d3c9}
 
-/* --- terminal chrome bar --- */
-/* The chrome and the section nav are one sticky unit: a terminal's title bar
-   with its tab strip under it. Sticking them separately meant guessing the
-   chrome's height for the nav's `top`, and the guess (37px) was 8px short of
-   what Plex Mono actually renders (45px), so the nav slid under the chrome.
-   One container, one `top:0`, no arithmetic. */
-.topbar{position:sticky;top:0;z-index:20;background:var(--bar-a)}
-.chrome{
-  display:flex;align-items:center;gap:12px;
-  border-bottom:var(--hair) solid var(--line);
-  padding:9px var(--pad);font-family:var(--mono);font-size:11px;color:var(--dim);
-}
-.dots{display:flex;gap:5px;flex:0 0 auto}
-.dots i{width:8px;height:8px;border:var(--hair) solid var(--line-2);display:block}
-.dots i:first-child{background:var(--alert);border-color:var(--alert)}
-.chrome .path{flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.chrome .path b{color:var(--mid);font-weight:400}
-.themebtn{
-  background:none;border:var(--hair) solid var(--line-2);color:var(--dim);
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
-  padding:4px 8px;cursor:pointer;flex:0 0 auto;
-  box-shadow:0 0 8px var(--glow);
-  transition:border-color .15s,color .15s,box-shadow .15s,transform .12s var(--ease-out);
-}
-.hamb{
-  display:none;
-  background:none;border:var(--hair) solid var(--line-2);color:var(--mid);
-  font-family:var(--mono);font-size:15px;line-height:1;
-  padding:5px 9px;cursor:pointer;flex:0 0 auto;
-  transition:border-color .15s,color .15s,box-shadow .15s,transform .12s var(--ease-out);
-}
-.hamb[aria-expanded="true"]{border-color:var(--amber);color:var(--amber)}
-@media (hover:hover) and (pointer:fine){
-  .themebtn:hover{
-    border-color:var(--amber);color:var(--amber);
-    box-shadow:0 0 0 1px var(--glow), 0 0 12px var(--glow-strong);
-  }
-}
-.themebtn:focus-visible{
-  border-color:var(--amber);color:var(--amber);
-  box-shadow:0 0 0 1px var(--glow), 0 0 12px var(--glow-strong);
-}
+.leaf{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);font:400 8.3cqw/1.08 var(--serif);text-align:center;letter-spacing:-.02em;padding:0 10%;text-wrap:balance}
+.leaf small{font:italic 400 5cqw var(--serif);margin-bottom:7%}
+.leaf .die{margin:14% auto 0;width:19%;filter:none}
+.page .part{margin:72px 0 20px;font-size:1.85em;font-weight:400}
+.page p.cross{margin-top:36px}
+.page #notes h3:not(.part){margin-top:5px}
+.page article p{text-wrap:pretty}
+.page #owns strong{font-weight:500}
 
-/* --- masthead --- */
-.mast{padding:clamp(28px,6vw,46px) var(--pad) 30px}
-.prompt{font-family:var(--mono);font-size:12px;color:var(--dim);margin:0 0 14px}
-.prompt .sig{color:var(--amber)}
-h1{
-  font-family:var(--disp);font-weight:700;
-  font-size:clamp(19px,3.6vw,29px);letter-spacing:-.05em;line-height:1.14;
-  margin:0 0 14px;text-transform:lowercase;
-}
-h1 .u{color:var(--amber)}
-.cursor{display:inline-block;width:.5em;height:1em;background:var(--amber);vertical-align:-.13em;animation:blink 1.05s steps(2,start) infinite}
-@keyframes blink{50%{opacity:0}}
-
-/* --- spec table (datasheet) --- */
-.spec{border-top:var(--hair) solid var(--line);margin-top:22px}
-.spec .r{display:grid;grid-template-columns:132px 1fr;border-bottom:var(--hair) solid var(--line)}
-.spec .k{
-  font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);
-  padding:9px 14px 9px 0;border-right:var(--hair) solid var(--line);
-}
-.spec .v{font-family:var(--mono);font-size:12px;color:var(--mid);padding:9px 0 9px 14px}
-.spec .v b{color:var(--ink);font-weight:500}
-.spec .v .live{color:var(--ok)}
-
-/* --- nav as commands --- */
-nav.cmds{
-  display:flex;flex-wrap:wrap;gap:0;border-bottom:var(--hair) solid var(--line);
-}
-nav.cmds button{
-  background:none;border:0;border-right:var(--hair) solid var(--line);cursor:pointer;
-  font-family:var(--mono);font-size:11px;color:var(--dim);
-  padding:11px 13px;letter-spacing:.02em;position:relative;
-}
-@media (hover:hover) and (pointer:fine){
-  nav.cmds button:hover{color:var(--mid);background:var(--bg-2-a)}
-}
-nav.cmds button.on{color:var(--amber);background:var(--bg-2-a)}
-nav.cmds button.on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--amber)}
-nav.cmds button .d{color:var(--line-2)}
-nav.cmds button.on .d{color:var(--amber-dim)}
-
-/* ===================== PANELS ===================== */
-/* Every section is in the document at once; the nav scrolls to them.
-   scroll-margin has to clear both sticky bars, and their height depends on
-   which fonts have loaded and whether the nav is in the phone drawer — so JS
-   measures it into --stick on load and resize. The literal here is only the
-   no-JS fallback. */
-.panel{display:block;padding:0 var(--pad) 40px;scroll-margin-top:var(--stick,86px)}
-
-.rule{
-  display:flex;align-items:center;gap:11px;margin:30px 0 20px;
-  font-family:var(--mono);font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--dim);
-}
-.rule::before{content:'';width:16px;height:var(--hair);background:var(--line-2);flex:0 0 16px}
-.rule::after{content:'';flex:1;height:var(--hair);background:var(--line)}
-/* A section rule is a real <button> on every viewport (JS swaps it in) so the
-   phone fold has something to hang off. On desktop it is `disabled` and must
-   be indistinguishable from the div it replaced. */
-.rule-t{
-  -webkit-appearance:none;appearance:none;background:none;border:0;
-  width:100%;padding:0;text-align:left;color:var(--dim);cursor:default;
-  transition:transform .12s var(--ease-out);
-}
-.rule-t .tw{display:none}
-.rule b{color:var(--amber);font-weight:400}
-
-.lead{font-family:var(--disp);font-weight:500;font-size:clamp(14px,1.9vw,17px);letter-spacing:-.035em;line-height:1.5;margin:0 0 14px;max-width:46ch;text-transform:lowercase}
-.lead .u{color:var(--amber)}
-.sub{color:var(--mid);font-size:15px;margin:0 0 24px;max-width:66ch}
-
-/* --- chat exchange --- */
-.chat{border:var(--hair) solid var(--line);margin:0 0 26px}
-.turn{padding:14px 16px;border-bottom:var(--hair) solid var(--line);display:grid;grid-template-columns:20px 1fr;gap:12px}
-.turn:last-child{border-bottom:0}
-.turn .who{font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.5}
-.turn.u{background:var(--bg-2-a)}
-.turn.u .who{color:var(--amber)}
-.turn.u .msg{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
-.turn .msg{font-size:15px;color:var(--mid);line-height:1.6}
-.turn .msg strong{color:var(--ink);font-weight:400}
-.sugg{display:flex;flex-wrap:wrap;gap:0;border-top:var(--hair) solid var(--line)}
-.sugg button{
-  flex:1 1 auto;background:none;border:0;border-right:var(--hair) solid var(--line);
-  font-family:var(--mono);font-size:10.5px;color:var(--dim);text-align:left;
-  padding:10px 13px;cursor:pointer;
-}
-.sugg button:last-child{border-right:0}
-@media (hover:hover) and (pointer:fine){
-  .sugg button:hover{color:var(--amber);background:var(--bg-2)}
-}
-
-/* --- ASCII ladder --- */
-.meter{border:var(--hair) solid var(--line);margin:0 0 8px}
-.meter-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:var(--hair) solid var(--line);background:var(--bg-2-a);flex-wrap:wrap}
-.meter-h h3{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mid);margin:0;font-weight:400}
-.seg{display:flex;border:var(--hair) solid var(--line-2)}
-.seg button{background:none;border:0;border-right:var(--hair) solid var(--line-2);color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;cursor:pointer}
-.seg button:last-child{border-right:0}
-.seg button.on{background:var(--amber);color:var(--inv-ink)}
-.ladder{padding:14px;overflow-x:auto}
-.lrow{font-family:var(--mono);font-size:12px;white-space:pre;line-height:1.85;color:var(--mid);display:block}
-.lrow .lbl{color:var(--dim)}
-.lrow .bar{color:var(--amber)}
-.lrow .rest{color:var(--line-2)}
-.lrow .ms{color:var(--ink)}
-.lrow.sum{color:var(--ink);border-top:var(--hair) solid var(--line);display:block;margin-top:8px;padding-top:8px}
-.lrow.sum .bar{color:var(--ok)}
-.meter-f{padding:10px 14px;border-top:var(--hair) solid var(--line);font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--dim)}
-
-/* --- datasheet cards --- */
-.cards{border-top:var(--hair) solid var(--line)}
-.item{border-bottom:var(--hair) solid var(--line);padding:20px 0;display:grid;grid-template-columns:132px 1fr;gap:0}
-.item .idx{
-  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);
-  border-right:var(--hair) solid var(--line);padding-right:14px;line-height:1.9;
-}
-.item .idx b{display:block;color:var(--amber);font-weight:500;letter-spacing:.1em}
-.item .body{padding-left:14px;min-width:0}
-.item h3{font-family:var(--disp);font-weight:600;font-size:14.5px;letter-spacing:-.04em;line-height:1.35;margin:0 0 14px;text-transform:lowercase;max-width:34ch;transition:color .15s}
-.kv{display:grid;gap:9px}
-.kv>div{display:grid;grid-template-columns:66px 1fr;gap:12px}
-.kv dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding-top:3px}
-.kv dd{margin:0;font-size:14.5px;line-height:1.55;color:var(--mid)}
-.kv dd strong{color:var(--ink);font-weight:400}
-.kv dd b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--amber)}
-
-/* --- artifact rows --- */
-a.item{text-decoration:none;transition:background .15s}
-@media (hover:hover) and (pointer:fine){
-  a.item:hover{background:var(--bg-2)}
-  a.item:hover h3{color:var(--amber)}
-}
-.item .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-top:12px;display:block}
-.item.pending .idx b{color:var(--dim)}
-.item.pending .st{color:var(--amber-dim)}
-
-/* --- experience --- */
-.job{border-bottom:var(--hair) solid var(--line);padding:18px 0;display:grid;grid-template-columns:132px 1fr}
-.job:first-child{border-top:var(--hair) solid var(--line)}
-.job .meta{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-right:var(--hair) solid var(--line);padding-right:14px;line-height:1.8}
-.job .meta b{display:block;color:var(--amber);font-weight:500;margin-bottom:4px}
-.job .body{padding-left:14px;min-width:0}
-.job h3{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:-.035em;margin:0 0 11px;text-transform:lowercase}
-.job h3 em{font-style:normal;color:var(--dim);font-weight:500}
-.job ul{margin:0;padding:0;list-style:none}
-.job li{position:relative;padding-left:15px;margin-bottom:8px;font-size:14.5px;line-height:1.55;color:var(--mid)}
-.job li::before{content:'—';position:absolute;left:0;color:var(--line-2);font-family:var(--mono);font-size:11px}
-.job li:last-child{margin-bottom:0}
-.job li b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink)}
-
-/* --- stack --- */
-.kit{border-top:var(--hair) solid var(--line)}
-.kit .r{display:grid;grid-template-columns:132px 1fr;border-bottom:var(--hair) solid var(--line)}
-.kit .k{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);padding:13px 14px 13px 0;border-right:var(--hair) solid var(--line)}
-.kit .v{padding:13px 0 13px 14px;font-size:14.5px;color:var(--mid);line-height:1.6}
-
-/* --- offline --- */
-.hobs{border-top:var(--hair) solid var(--line)}
-.hob{display:grid;grid-template-columns:132px 1fr;border-bottom:var(--hair) solid var(--line)}
-.hob .k{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);padding:16px 14px 16px 0;border-right:var(--hair) solid var(--line)}
-.hob .k b{display:block;color:var(--amber);font-weight:500;margin-bottom:5px}
-.hob .v{padding:16px 0 16px 14px}
-.hob .v p{margin:0;font-size:14.5px;color:var(--mid);line-height:1.6}
-.hob .v .stat{display:block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.hob .v .stat b{color:var(--ink);font-weight:500}
-
-/* --- interactive surfaces --- */
-/* Gradients and glow, per explicit owner request, against the "no
-   gradients / no glow" rule in CLAUDE.md. Scoped to things that are
-   actually clickable so the effect reads as affordance, not decoration.
-   Tokenised in both theme blocks; nothing hardcoded. */
-.links a,a.item,.sugg button,nav.cmds button,.seg button{
-  background-image:linear-gradient(180deg,var(--sheen-1),var(--sheen-2));
-  transition:box-shadow .15s,background-image .15s,transform .12s var(--ease-out);
-}
-/* the sheen lift is a hover affordance, so it must not survive a tap: touch
-   fires :hover on press and leaves it on the last-tapped row, which reads as
-   a second active state fighting .on */
-@media (hover:hover) and (pointer:fine){
-  .links a:hover,a.item:hover,.sugg button:hover,nav.cmds button:hover,.seg button:hover{
-    background-image:linear-gradient(180deg,var(--sheen-h1),var(--sheen-h2));
-    box-shadow:0 0 0 1px var(--glow),0 0 16px var(--glow-strong);
-  }
-}
-.links a:focus-visible,a.item:focus-visible,.sugg button:focus-visible,
-nav.cmds button:focus-visible,.seg button:focus-visible{
-  background-image:linear-gradient(180deg,var(--sheen-h1),var(--sheen-h2));
-  box-shadow:0 0 0 1px var(--glow),0 0 16px var(--glow-strong);
-}
-nav.cmds button.on,.seg button.on{box-shadow:0 0 14px var(--glow)}
-/* press feedback. Subtle by design — a hard-edged mono surface that squashes
-   reads as a toy; .985 is enough to confirm the tap landed. */
-.links a:active,a.item:active,.sugg button:active,nav.cmds button:active,
-.seg button:active,.themebtn:active,.hamb:active,.rule-t:not(:disabled):active{
-  transform:var(--press);
-}
-@media (hover:hover) and (pointer:fine){
-  .hamb:hover{
-    border-color:var(--amber);color:var(--amber);
-    box-shadow:0 0 0 1px var(--glow),0 0 12px var(--glow-strong);
-  }
-}
-.hamb:focus-visible{
-  border-color:var(--amber);color:var(--amber);
-  box-shadow:0 0 0 1px var(--glow),0 0 12px var(--glow-strong);
-}
-
-/* --- links / statusline --- */
-/* Three equal filled cells read as a row of marketing buttons. These are
-   contact facts, so they use the same label/value row as every other
-   entry on the site; the email carries the one emphasis, in amber text. */
-/* Full measure, like every other entry row on the page. Capped at 34em the
-   table stopped mid-column while the section rule and the statusline above
-   and below it ran edge to edge, which read as a broken layout. */
-.links{border-top:var(--hair) solid var(--line);margin-top:24px}
-/* Baseline alignment, not equal padding: a 10px label and a 14px value
-   given the same padding-top sit ~2px apart, which reads as a mistake.
-   The column rule is drawn on the row so the cells can shift freely. */
-.links a{
-  display:grid;grid-template-columns:132px 1fr;align-items:baseline;position:relative;
-  text-decoration:none;border-bottom:var(--hair) solid var(--line);font-family:var(--mono);
-}
-.links a::before{
-  content:'';position:absolute;left:132px;top:0;bottom:0;
-  width:var(--hair);background:var(--line);
-}
-/* lowercase, like the nav and headings — caps at this size with wide
-   tracking fought the lowercase values beside them */
-.links .k{
-  font-size:11px;line-height:1.6;letter-spacing:.04em;color:var(--dim);
-  padding:11px 16px 11px 14px;
-}
-.links .v{
-  font-size:13.5px;line-height:1.5;letter-spacing:-.01em;color:var(--mid);
-  padding:11px 16px 11px 18px;transition:color .15s;
-}
-.links a.p .v{color:var(--amber);font-weight:500;font-size:14.5px}
-.links a[target] .v::after{content:'↗';font-size:.8em;margin-left:3px;opacity:.7}
-@media (hover:hover) and (pointer:fine){
-  .links a:hover{background:var(--bg-2)}
-  .links a:hover .v{color:var(--amber)}
-}
-.status{
-  display:flex;flex-wrap:wrap;gap:0;border-top:var(--hair) solid var(--line);
-  font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);
-  position:sticky;bottom:0;background:var(--bar-a);
-}
-.status span{padding:8px var(--pad);border-right:var(--hair) solid var(--line)}
-.status span:last-child{border-right:0;margin-left:auto}
-/* was a solid amber slab, indistinguishable from the email action.
-   Sage is reserved for exactly this indicator; the dot matches the
-   "● building" treatment in the masthead spec table. */
-.status span.hl{color:var(--ok);font-weight:500}
-.status span.hl::before{content:'●';margin-right:6px;font-size:.9em}
-.note{font-family:var(--mono);font-size:10.5px;line-height:1.75;color:var(--dim);margin:18px 0 0}
-.note a{color:var(--amber);text-decoration:none}
-a.ext{color:var(--amber);text-decoration:none;border-bottom:var(--hair) dotted var(--amber-dim)}
-@media (hover:hover) and (pointer:fine){
-  a.ext:hover{border-bottom-style:solid;background:var(--bg-2)}
-}
-a.ext::after{content:'↗';font-size:.8em;margin-left:2px;opacity:.7}
-
-@media (max-width:620px){
-  /* Entries drop to one column. The label keeps its own hairline off so an
-     entry reads as one block: label, content, then a single rule to the
-     next entry — half the horizontal rules of the earlier stacked version. */
-  .spec .r,.item,.job,.kit .r,.hob{grid-template-columns:1fr}
-  .spec .k,.item .idx,.job .meta,.kit .k,.hob .k{
-    border-right:0;padding:0;line-height:1.6;
-  }
-  .item .body,.job .body,.kit .v,.hob .v,.spec .v{padding-left:0;padding-top:7px}
-  .spec .r{padding:11px 0}
-  .spec .k,.spec .v{padding:0}
-  .item{padding:18px 0}
-  .job{padding:17px 0}
-  .kit .r,.hob{padding:14px 0}
-  .kit .k,.kit .v,.hob .k,.hob .v{padding-top:0;padding-bottom:0}
-  .kit .v,.hob .v{padding-top:7px}
-  /* index and dates sit inline rather than stacking into two short lines */
-  .item .idx b,.job .meta b,.hob .k b{display:inline;margin-bottom:0}
-  .item .idx b::after,.job .meta b::after,.hob .k b::after{content:'  ·  ';color:var(--line-2)}
-
-  .kv>div{grid-template-columns:1fr;gap:2px}
-  .kv dt{padding-top:0}
-  .sugg button{flex:1 1 100%;border-right:0;border-bottom:var(--hair) solid var(--line)}
-  .ladder{font-size:10px;padding:12px 10px;overflow-x:hidden}
-
-  /* Six tabs cost two rows of sticky chrome on a phone. Behind the
-     hamburger they cost none, and each row gets a full-width tap target. */
-  .hamb{display:inline-flex;align-items:center;justify-content:center}
-  nav.cmds{
-    position:fixed;top:var(--chrome-h,45px);left:0;right:0;z-index:21;margin:0;
-    grid-template-columns:1fr;border-top:var(--hair) solid var(--line);
-    border-bottom:var(--hair) solid var(--line-2);
-    max-height:calc(100vh - var(--chrome-h,45px));overflow-y:auto;
-    /* opaque, unlike the desktop bar: this one is an overlay menu on top of
-       the page, and at --bar-a the masthead read through the rows */
-    background:var(--bg);
-  }
-  /* the drawer used to appear on a display toggle, which popped in over a
-     page whose sections ease. It wipes down now instead. clip-path, not a
-     translate: the bar sits above the chrome in the stack (z 21 over 20) and
-     the chrome is only 90% opaque, so anything that moves *through* it shows
-     through it. A clip cannot escape its own box. visibility is what leaves
-     the tab order, delayed so it does not cut the closing wipe short. */
-  nav.cmds{
-    display:grid;visibility:hidden;clip-path:inset(0 0 100% 0);
-    transition:clip-path .24s var(--ease-drawer),visibility 0s linear .24s;
-  }
-  body.navopen nav.cmds{
-    visibility:visible;clip-path:inset(0 0 0 0);transition-delay:0s;
-  }
-  nav.cmds button{
-    text-align:left;padding:15px var(--pad);font-size:12px;
-    border-right:0;border-bottom:var(--hair) solid var(--line);
-  }
-  nav.cmds button:last-child{border-bottom:0}
-
-  .turn{padding:13px 13px;gap:9px}
-  .chat{margin-bottom:22px}
-  .meter-h{padding:9px 11px}
-  .meter-f{padding:9px 11px}
-
-  .links{max-width:none}
-  .links a{grid-template-columns:1fr;align-items:stretch;padding:12px 0}
-  .links a::before{display:none}
-  .links .k{padding:0 14px}
-  .links .v{padding:5px 14px 0}
-
-  /* the timezone cell used to wrap onto a second line under the frame */
-  .status{font-size:9px;letter-spacing:.06em}
-  .status span{padding:7px 10px}
-  .status span.who{display:none}
-}
-@media (max-width:620px){
-  /* the nav collapses into the drawer, so only the chrome bar is sticky */
-  .panel{scroll-margin-top:var(--stick,46px)}
-
-  /* ---- sections fold ----
-     Seven sections in one column is roughly a dozen screens of phone scroll,
-     and the whole shape of the site — how many sections, what they are — was
-     only legible by scrolling the whole thing. Folded, the page opens as a
-     listing you can read at a glance and expand one row at a time. Desktop is
-     untouched: this media query owns whether folds exist, JS only keeps state.
-
-     The section rule doubles as the fold control, so the phone gains a tap
-     target without gaining a component: same hairline row, same index, plus a
-     boxed +/- at the right end. */
-  .rule-t{
-    cursor:pointer;margin:0;padding:16px 0 15px;
-    border-top:var(--hair) solid var(--line);
-  }
-  .panel .rule-t{margin-top:0}
-  .rule-t .tw{
-    display:inline-block;order:1;flex:0 0 auto;margin-left:11px;
-    border:var(--hair) solid var(--line-2);padding:1px 6px 2px;
-    font-family:var(--mono);font-size:11px;line-height:1.25;letter-spacing:0;
-    color:var(--amber);
-  }
-  .rule-t[aria-expanded="true"] .tw{color:var(--dim)}
-  .rule-t[aria-expanded="true"]{color:var(--mid)}
-
-  /* 0fr -> 1fr animates without anyone having to know the section's height.
-     visibility is what actually takes the folded content out of the tab
-     order — display:none would kill the transition. */
-  .pbody-w{
-    display:grid;grid-template-rows:1fr;
-    transition:grid-template-rows .3s var(--ease-drawer);
-  }
-  .pbody{overflow:hidden;min-height:0;visibility:visible}
-  /* asymmetric on purpose: opening is the reader waiting on content, closing
-     is the page answering. Slow where they decide, fast where we respond. */
-  .panel.folded .pbody-w{grid-template-rows:0fr;transition-duration:.22s}
-  body.nofoldanim .pbody-w,body.nofoldanim .pbody{transition:none}
-  .panel.folded .pbody{visibility:hidden;transition:visibility 0s linear .22s}
-  .panel.folded{padding-bottom:0}
-  /* the first thing inside a section shouldn't add a second gap under the rule */
-  .pbody>:first-child{margin-top:16px}
-
-  /* scroll position, on the one bar that is always visible. Two amber pixels
-     over the chrome's bottom hairline — the only progress affordance on a
-     phone, where there is no scrollbar to read. */
-  .topbar::after{
-    content:'';position:absolute;left:0;bottom:0;height:2px;
-    width:var(--prog,0%);background:var(--amber);
-    box-shadow:0 0 8px var(--glow);pointer-events:none;
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<div class="wash" aria-hidden="true"></div>
-<div class="frame">
-
-  <!-- ============ CHROME + NAV (one sticky unit) ============ -->
-  <div class="topbar">
-  <div class="chrome">
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-    <span class="path">~/<b>janmeet-s-makkar</b>/portfolio — <span id="cwd">about</span></span>
-    <button class="themebtn" id="themebtn" type="button">theme: light</button>
-    <button class="hamb" id="hamb" type="button" aria-label="sections menu" aria-expanded="false" aria-controls="nav-cmds">&#8801;</button>
-  </div>
-
-    <nav class="cmds" id="nav-cmds" aria-label="sections">
-      <button type="button" data-tab="about" class="on"><span class="d">01/</span> about</button>
-      <button type="button" data-tab="systems"><span class="d">02/</span> systems</button>
-      <button type="button" data-tab="artifacts"><span class="d">03/</span> artifacts</button>
-      <button type="button" data-tab="experience"><span class="d">04/</span> experience</button>
-      <button type="button" data-tab="stack"><span class="d">05/</span> stack</button>
-      <button type="button" data-tab="offline"><span class="d">06/</span> offline</button>
-      <button type="button" data-tab="contact"><span class="d">07/</span> contact</button>
-    </nav>
-  </div>
-
-  <!-- ============ MASTHEAD ============ -->
-  <div class="mast">
-    <p class="prompt"><span class="sig">➜</span> whoami</p>
-    <h1>janmeet singh makkar — i make ai assistants <span class="u">reliable enough</span> to put in front of real customers<span class="cursor" aria-hidden="true"></span></h1>
-
-    <div class="spec">
-      <div class="r"><div class="k">role</div><div class="v"><b>founding pm, ai</b> · <a class="ext" href="https://www.nugget.com/" target="_blank" rel="noopener">nugget</a> — inside eternal ltd. (zomato · blinkit)</div></div>
-      <div class="r"><div class="k">owns</div><div class="v">does it follow the rules · is it fast · what it costs · how well it's tested</div></div>
-      <div class="r"><div class="k">works on</div><div class="v">chat agents · voice agents · the ai models behind them · the tests that keep them honest</div></div>
-      <div class="r"><div class="k">education</div><div class="v">iit ropar — b.tech computer science</div></div>
-      <div class="r"><div class="k">location</div><div class="v">gurugram, in · ist utc+5:30</div></div>
-      <div class="r"><div class="k">currently</div><div class="v"><span class="live">● building</span> — the ai agents at nugget · taking apart the ones i didn't build</div></div>
-    </div>
-
-  </div>
-
-  <!-- ============ 01 ABOUT ============ -->
-  <div class="panel" id="p-about" tabindex="-1">
-    <div class="rule"><b>01</b> about</div>
-
-    <div class="chat">
-      <div class="turn u"><span class="who">➜</span><span class="msg">so what do you actually own?</span></div>
-      <div class="turn"><span class="who">◆</span><span class="msg">The parts of a conversational agent that decide whether it actually works. <a class="ext" href="https://www.nugget.com/" target="_blank" rel="noopener">Nugget</a>'s agent handles a company's customer support — in chat and over the phone — in place of a support team. Underneath it are separate modules, and I own the ones that decide the outcome: the piece that works out what step to take next, the piece that looks up the company's own policies before it answers, the piece that chooses which AI model handles which conversation and what that costs, and the tests that catch the agent doing something it shouldn't before a customer does. <strong>Four questions run all of it: does it follow the rules, is it fast enough, what does one conversation cost, and how much of it have we actually tested.</strong> I'm the founding AI product manager on it. Nugget is built inside Eternal — the group behind Zomato and Blinkit.</span></div>
-      <div class="turn u"><span class="who">➜</span><span class="msg">how do you know which part is broken?</span></div>
-      <div class="turn"><span class="who">◆</span><span class="msg">I take it apart until I do. An agent that goes wrong doesn't crash. It sounds fluent, quietly skips a step, and the conversation still looks fine from the outside — so I read the transcripts turn by turn until I can name the exact step it dropped. Most of what I've built came out of that habit. I built the testing system because I was tired of guessing. I moved the company-knowledge layer into a screen the support team can edit themselves, instead of filing a ticket to engineering every time a policy changes. I build the prototype myself rather than describe it in a document. Before AI, four years on ranking and ads at Zomato and Blinkit at consumer scale — which is where I learned that how fast a thing answers is a product decision, not an engineering detail.</span></div>
-      <div class="sugg">
-        <button type="button" data-go="systems">➜ show me the systems</button>
-        <button type="button" data-go="artifacts">➜ what's public?</button>
-        <button type="button" data-go="experience">➜ track record</button>
-      </div>
-    </div>
-
-    <div class="rule"><b>fig. 1</b> turn budget</div>
-
-    <div class="meter">
-      <div class="meter-h">
-        <h3>what has to happen before the customer hears an answer</h3>
-        <div class="seg" role="group" aria-label="modality">
-          <button type="button" data-mode="text" class="on">text</button>
-          <button type="button" data-mode="voice">voice</button>
-        </div>
-      </div>
-      <div class="ladder" id="ladder" aria-live="polite"></div>
-      <div class="meter-f">illustrative, not a benchmark. roughly one second, and every feature anyone asks for gets paid for out of it — voice pays twice, because it also has to listen and speak.</div>
-    </div>
-
-    <p class="note">technical enough to argue the design with the engineers who build it. commercial enough to defend that design to whoever is paying the bill.</p>
-  </div>
-
-  <!-- ============ 02 SYSTEMS ============ -->
-  <div class="panel" id="p-systems" tabindex="-1">
-    <div class="rule"><b>02</b> systems · 5 entries</div>
-    <p class="lead">five problems, written <span class="u">decision-first</span>.</p>
-    <p class="sub">The decision is the part that transfers to a different domain. The metric only proves I stayed long enough to see it land.</p>
-
-    <div class="cards">
-      <article class="item">
-        <div class="idx"><b>sys-01</b>evals<br>built hands-on</div>
-        <div class="body">
-          <h3>an eval harness for agents that fail silently</h3>
-          <dl class="kv">
-            <div><dt>problem</dt><dd>An agent doesn't crash when it goes wrong. It skips a step, sounds fluent, and the task still looks complete. Conversation-level scores cannot see that.</dd></div>
-            <div><dt>decision</dt><dd><strong>Score at the node level, not the conversation level.</strong> A versioned test-case suite, adversarial prompts built to push the agent off-flow, and a rubric reporting which specific workflow nodes get skipped per batch — plus regression gating, so a prompt fix can't quietly break a solved case.</dd></div>
-            <div><dt>result</dt><dd>Failure frequency became a ranked fix list instead of a vibe. Regressions get caught before a tenant finds them.</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="item">
-        <div class="idx"><b>sys-02</b>adherence<br>owned the design</div>
-        <div class="body">
-          <h3>raising instruction adherence without a bigger model</h3>
-          <dl class="kv">
-            <div><dt>problem</dt><dd>Enterprise agents fail on adherence long before they fail on intelligence. A policy prompt with twelve rules reliably loses rules four through nine somewhere mid-conversation.</dd></div>
-            <div><dt>decision</dt><dd><strong>Treat adherence as an architecture problem, not a prompting problem.</strong> Decompose monolithic prompts into explicit flow nodes with per-node context, constrain tool schemas so the model can't improvise a shape, put deterministic guardrails on the branches carrying real risk, and let node-level evals point at exactly which rule is being dropped.</dd></div>
-            <div><dt>result</dt><dd>Off-policy behaviour became a measurable, addressable list rather than a reason to escalate to a more expensive model.</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="item">
-        <div class="idx"><b>sys-03</b>inference<br>economics</div>
-        <div class="body">
-          <h3>making cost per interaction the roadmap constraint</h3>
-          <dl class="kv">
-            <div><dt>problem</dt><dd>An agent's unit economics are set at the architecture layer. If revenue per inference doesn't clear cost per interaction at real concurrency, no downstream product work saves it.</dd></div>
-            <div><dt>decision</dt><dd><strong>Evaluate on the cost–latency curve at concurrency, not on single-call quality.</strong> Comparative simulations across model choice, vendor mix and pipeline configuration — routing cheap traffic to small models and reserving the frontier model for the turns that need it.</dd></div>
-            <div><dt>result</dt><dd>Cut per-minute production cost of the full stack to <b>a fraction of where it started</b>, which changed which customer segments were viable to serve at all.</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="item">
-        <div class="idx"><b>sys-04</b>retrieval · kg<br>built hands-on</div>
-        <div class="body">
-          <h3>grounding that non-engineers can own</h3>
-          <dl class="kv">
-            <div><dt>problem</dt><dd>Off-policy answers are usually a knowledge problem, not a model problem. But every knowledge fix routed through engineering — so the people who actually knew the policy couldn't apply it.</dd></div>
-            <div><dt>decision</dt><dd><strong>Ship the knowledge layer as a product surface.</strong> Document ingestion, entity and relationship extraction into a knowledge graph, versioned KB updates, retrieval at answer time — behind an interface a tenant ops team can operate without a deploy.</dd></div>
-            <div><dt>result</dt><dd>Off-policy responses fell, and knowledge ownership moved to the teams closest to the policy.</dd></div>
-          </dl>
-        </div>
-      </article>
-
-      <article class="item">
-        <div class="idx"><b>sys-05</b>architecture<br>owned the eval</div>
-        <div class="body">
-          <h3>cascaded pipeline vs. native speech-to-speech</h3>
-          <dl class="kv">
-            <div><dt>problem</dt><dd>Speech-to-speech models collapse the latency ladder — and give up the observability and per-hop control that a cascaded VAD→STT→LLM→TTS pipeline gives you.</dd></div>
-            <div><dt>decision</dt><dd><strong>Price the trade instead of benchmarking it.</strong> What you lose in barge-in control, dialogue-state inspection and per-hop debuggability, set against what you gain in turn latency — segmented by agent class rather than decided globally.</dd></div>
-            <div><dt>result</dt><dd>Shipped as a per-class roadmap decision: which agent classes could move to speech-to-speech, and which had to keep the cascade.</dd></div>
-          </dl>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <!-- ============ 03 ARTIFACTS ============ -->
-  <div class="panel" id="p-artifacts" tabindex="-1">
-    <div class="rule"><b>03</b> artifacts · public</div>
-    <p class="lead">work you'll be able to open and <span class="u">judge for yourself</span>.</p>
-    <p class="sub">Production work sits behind a login, so these four are being written to stand in for it. None of them is finished yet. If you want the argument before they land, email me and I'll walk you through a real failing trace, span by span.</p>
-
-    <div class="cards">
-      <!-- REPLACE href + status on each entry as they ship. This tab is the whole point of the site. -->
-      <a class="item pending" href="#">
-        <div class="idx"><b>art-01</b>teardown</div>
-        <div class="body">
-          <h3>reading an agent trace: where multi-step agents break</h3>
-          <dl class="kv"><div><dt>abstract</dt><dd>A real failing trace walked span by span, and the four failure classes I check first.</dd></div></dl>
-          <span class="st">● in progress</span>
-        </div>
-      </a>
-      <a class="item pending" href="#">
-        <div class="idx"><b>art-02</b>build</div>
-        <div class="body">
-          <h3>one spec, two agent builders</h3>
-          <dl class="kv"><div><dt>abstract</dt><dd>The same app shipped on two agentic platforms, to isolate what the platform decides versus what the spec decides.</dd></div></dl>
-          <span class="st">● in progress</span>
-        </div>
-      </a>
-      <a class="item pending" href="#">
-        <div class="idx"><b>art-03</b>tool</div>
-        <div class="body">
-          <h3>agent trace triage</h3>
-          <dl class="kv"><div><dt>abstract</dt><dd>Clusters agent failures by workflow node, so the fix list writes itself.</dd></div></dl>
-          <span class="st">● in progress</span>
-        </div>
-      </a>
-      <a class="item pending" href="#">
-        <div class="idx"><b>art-04</b>writing</div>
-        <div class="body">
-          <h3>revenue per inference</h3>
-          <dl class="kv"><div><dt>abstract</dt><dd>Why I evaluate AI features on revenue per inference instead of engagement — and what that kills.</dd></div></dl>
-          <span class="st">● in progress</span>
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <!-- ============ 04 EXPERIENCE ============ -->
-  <div class="panel" id="p-experience" tabindex="-1">
-    <div class="rule"><b>04</b> experience</div>
-    <p class="lead">agents now. before that, four years shipping <span class="u">consumer scale</span>.</p>
-    <p class="sub">Ranking, monetization and 0→1 category work — where the ML sat in the ranking layer and latency was still the constraint.</p>
-
-    <div>
-      <div class="job">
-        <div class="meta"><b>dec 2025 →</b><a class="ext" href="https://www.nugget.com/" target="_blank" rel="noopener">nugget</a><br>eternal ltd.</div>
-        <div class="body">
-          <h3>founding product manager, ai</h3>
-          <ul>
-            <li>Own 0→1 product strategy for an enterprise AI agent platform: orchestration, prompt and context architecture, retrieval and knowledge layer, model selection, inference infrastructure, evals, analytics.</li>
-            <li>Run sprint planning and delivery across a 50-person engineering org on a problem-statement → solution-definition → measurable-outcome cadence.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="meta"><b>mar – dec 2025</b>zomato<br>eternal ltd.</div>
-        <div class="body">
-          <h3>product — consumer &amp; monetization</h3>
-          <ul>
-            <li>Shipped a GenAI agentic voice bot for rider onboarding and support — policy education, earnings clarity, issue resolution — cutting onboarding friction, support ticket volume and time-to-first-delivery.</li>
-            <li>Introduced "Near &amp; Fast" and ETA-driven ML ranking across homepage, search and listings, optimising jointly for distance, live ETA and rider density: <b>+4.5%</b> menu-to-cart.</li>
+<header>
+ <a class="maker" href="#collection" aria-label="Janmeet Singh Makkar, collection"><svg class="imprint" aria-hidden="true" viewBox="0 0 68 56" fill="none" stroke="currentColor">
+<path stroke-width="1.35" d="M7 15H24M15 15V42C15 56 2 53 4 45M20 48H30M25 48V15L40 49L54 15V48M48 48H64M54 15H64M42 12C42 -2 22 1 26 12C29 20 46 18 45 28Q44 37 33 34"/>
+<path stroke-width="3.4" d="M16 15V42Q16 49 11 51M26 15L41 46M56 15V48M28 6C19 18 51 17 43 31"/>
+<circle cx="4" cy="45" r="1.7" fill="currentColor"/></svg><span>Bengaluru, India</span></a>
+ <nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#notes">Field notes</a><a href="#contact">Contact</a><details class="contents"><summary>Contents <svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></summary><nav aria-label="All sections"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a><div><a href="#experience">Experience</a><a href="#about">About me</a><a href="#stack">Technical stack</a><a href="#notes">Field notes</a><a href="#offline">Offline</a><a href="#contact">Contact</a></div></nav></details></nav>
+</header>
+<main>
+<div id="collection">
+ <div class="author">
+  <h1>Janmeet<br>Singh Makkar</h1>
+  <p class="role">AI product manager for agents, from the harness to the evals.</p>
+  <p>Founding PM at a stealth startup building a proactive AI agent for personal finance that can use a computer on your behalf. Before that, founding AI PM at <a href="https://www.nugget.com/">Nugget</a> inside Eternal.</p>
+  <div class="byline"><a href="mailto:hello@janmeet.pm">hello@janmeet.pm</a><a href="https://janmeet.pm/resume.pdf">Résumé</a><a href="https://linkedin.com/in/janmeet-s-makkar">LinkedIn</a></div>
+ </div>
+ <figure>
+ <nav aria-label="Volumes" class="library"><a href="#systems" class="book ocean" aria-label="Volume I. The four questions">
+ <span class="spine cloth"><span class="number">I</span><span class="stamp">The four questions</span><svg aria-hidden="true" class="die" viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="1.05"><defs><rect x="-26" y="-26" width="52" height="52" rx="1" id="die0"/></defs><use href="#die0" transform="rotate(0)"/><use href="#die0" transform="rotate(6.92308)"/><use href="#die0" transform="rotate(13.8462)"/><use href="#die0" transform="rotate(20.7692)"/><use href="#die0" transform="rotate(27.6923)"/><use href="#die0" transform="rotate(34.6154)"/><use href="#die0" transform="rotate(41.5385)"/><use href="#die0" transform="rotate(48.4615)"/><use href="#die0" transform="rotate(55.3846)"/><use href="#die0" transform="rotate(62.3077)"/><use href="#die0" transform="rotate(69.2308)"/><use href="#die0" transform="rotate(76.1538)"/><use href="#die0" transform="rotate(83.0769)"/></svg></span>
+</a>
+<a href="#voice" class="book wine" aria-label="Volume II. Is it fast enough?">
+ <span class="spine cloth"><span class="number">II</span><span class="stamp">Is it fast enough?</span><svg aria-hidden="true" class="die" viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="1.05"><defs><ellipse rx="12" ry="36" id="die1"/></defs><use href="#die1" transform="rotate(0)"/><use href="#die1" transform="rotate(10)"/><use href="#die1" transform="rotate(20)"/><use href="#die1" transform="rotate(30)"/><use href="#die1" transform="rotate(40)"/><use href="#die1" transform="rotate(50)"/><use href="#die1" transform="rotate(60)"/><use href="#die1" transform="rotate(70)"/><use href="#die1" transform="rotate(80)"/><use href="#die1" transform="rotate(90)"/><use href="#die1" transform="rotate(100)"/><use href="#die1" transform="rotate(110)"/><use href="#die1" transform="rotate(120)"/><use href="#die1" transform="rotate(130)"/><use href="#die1" transform="rotate(140)"/><use href="#die1" transform="rotate(150)"/><use href="#die1" transform="rotate(160)"/><use href="#die1" transform="rotate(170)"/></svg></span>
+</a>
+<a href="#listening" class="book pine" aria-label="Volume III. The daily listening room">
+ <span class="spine cloth"><span class="number">III</span><span class="stamp">The daily listening room</span><svg aria-hidden="true" class="die" viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="1.05"><defs><ellipse cx="0" cy="12" rx="15" ry="24" id="die2"/></defs><use href="#die2" transform="rotate(0)"/><use href="#die2" transform="rotate(15)"/><use href="#die2" transform="rotate(30)"/><use href="#die2" transform="rotate(45)"/><use href="#die2" transform="rotate(60)"/><use href="#die2" transform="rotate(75)"/><use href="#die2" transform="rotate(90)"/><use href="#die2" transform="rotate(105)"/><use href="#die2" transform="rotate(120)"/><use href="#die2" transform="rotate(135)"/><use href="#die2" transform="rotate(150)"/><use href="#die2" transform="rotate(165)"/><use href="#die2" transform="rotate(180)"/><use href="#die2" transform="rotate(195)"/><use href="#die2" transform="rotate(210)"/><use href="#die2" transform="rotate(225)"/><use href="#die2" transform="rotate(240)"/><use href="#die2" transform="rotate(255)"/><use href="#die2" transform="rotate(270)"/><use href="#die2" transform="rotate(285)"/><use href="#die2" transform="rotate(300)"/><use href="#die2" transform="rotate(315)"/><use href="#die2" transform="rotate(330)"/><use href="#die2" transform="rotate(345)"/></svg></span>
+</a>
+<a href="#people" class="book ocean" aria-label="Volume IV. How I hire">
+ <span class="spine cloth"><span class="number">IV</span><span class="stamp">How I hire</span><svg aria-hidden="true" class="die" viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="1.05"><defs><path d="M0 -35Q5 -6 35 0Q6 5 0 35Q-5 6 -35 0Q-6 -5 0 -35Z" id="die3"/></defs><use href="#die3" transform="rotate(0)"/><use href="#die3" transform="rotate(7.5)"/><use href="#die3" transform="rotate(15)"/><use href="#die3" transform="rotate(22.5)"/><use href="#die3" transform="rotate(30)"/><use href="#die3" transform="rotate(37.5)"/><use href="#die3" transform="rotate(45)"/><use href="#die3" transform="rotate(52.5)"/><use href="#die3" transform="rotate(60)"/><use href="#die3" transform="rotate(67.5)"/><use href="#die3" transform="rotate(75)"/><use href="#die3" transform="rotate(82.5)"/></svg></span>
+</a>
+<a href="#breakfast" class="book wine" aria-label="Volume V. The chole bhature call">
+ <span class="spine cloth"><span class="number">V</span><span class="stamp">The chole bhature call</span><svg aria-hidden="true" class="die" viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="1.05"><defs><circle cx="0" cy="16" r="19" id="die4"/></defs><use href="#die4" transform="rotate(0)"/><use href="#die4" transform="rotate(13.8462)"/><use href="#die4" transform="rotate(27.6923)"/><use href="#die4" transform="rotate(41.5385)"/><use href="#die4" transform="rotate(55.3846)"/><use href="#die4" transform="rotate(69.2308)"/><use href="#die4" transform="rotate(83.0769)"/><use href="#die4" transform="rotate(96.9231)"/><use href="#die4" transform="rotate(110.769)"/><use href="#die4" transform="rotate(124.615)"/><use href="#die4" transform="rotate(138.462)"/><use href="#die4" transform="rotate(152.308)"/><use href="#die4" transform="rotate(166.154)"/><use href="#die4" transform="rotate(180)"/><use href="#die4" transform="rotate(193.846)"/><use href="#die4" transform="rotate(207.692)"/><use href="#die4" transform="rotate(221.538)"/><use href="#die4" transform="rotate(235.385)"/><use href="#die4" transform="rotate(249.231)"/><use href="#die4" transform="rotate(263.077)"/><use href="#die4" transform="rotate(276.923)"/><use href="#die4" transform="rotate(290.769)"/><use href="#die4" transform="rotate(304.615)"/><use href="#die4" transform="rotate(318.462)"/><use href="#die4" transform="rotate(332.308)"/><use href="#die4" transform="rotate(346.154)"/></svg></span>
+</a>
+<a href="#reading" class="book pine" aria-label="Volume VI. Reading &amp; field notes">
+ <span class="spine cloth"><span class="number">VI</span><span class="stamp">Reading &amp; field notes</span><svg aria-hidden="true" class="die" viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="1.05"><defs><path d="M0 -35L20 -11L0 35L-20 11Z" id="die5"/></defs><use href="#die5" transform="rotate(0)"/><use href="#die5" transform="rotate(10)"/><use href="#die5" transform="rotate(20)"/><use href="#die5" transform="rotate(30)"/><use href="#die5" transform="rotate(40)"/><use href="#die5" transform="rotate(50)"/><use href="#die5" transform="rotate(60)"/><use href="#die5" transform="rotate(70)"/><use href="#die5" transform="rotate(80)"/><use href="#die5" transform="rotate(90)"/><use href="#die5" transform="rotate(100)"/><use href="#die5" transform="rotate(110)"/><use href="#die5" transform="rotate(120)"/><use href="#die5" transform="rotate(130)"/><use href="#die5" transform="rotate(140)"/><use href="#die5" transform="rotate(150)"/><use href="#die5" transform="rotate(160)"/><use href="#die5" transform="rotate(170)"/></svg></span>
+</a>
+</nav>
+ <figcaption>Choose a volume to open</figcaption>
+ </figure>
+</div>
+<section id="systems" class="chapter" aria-labelledby="title-systems">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a><div class="folio ocean">Volume I</div>
+ <nav aria-label="Chapter index"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-systems">The four questions</h2>
+ <article id="owns"><h3>So what do you actually own?</h3><p>The parts of an AI agent that decide whether it actually works. At <a class="ext" href="https://www.nugget.com/" target="_blank" rel="noopener">Nugget</a>, a business inside Eternal (the group behind Zomato and Blinkit), I was the founding AI product manager on an agent that ran a company's customer support, in chat and over the phone.</p><p>I owned the pieces that decide the outcome: the one that works out what step to take next, the one that looks up the company's own policies before it answers, the one that picks which AI model handles which conversation and what that costs, and the tests that catch the agent doing something it shouldn't before a customer does.</p><p><strong>Four questions run all of it: does it follow the rules, is it fast enough, what does one conversation cost, and how much of it have we actually tested.</strong> Now I'm asking the same four questions from zero, as the founding PM at a stealth startup building a proactive AI agent for people's money.</p></article><h3 class="part">Six decisions at Nugget</h3><p class="intro">All six come from the voice and chat agent platform at Nugget. The decision is the part that carries over to a new domain. The metric only proves I stayed long enough to see it land.</p><article id="testing"><h3>An eval harness for agents that fail silently</h3><p>An agent doesn't crash when it goes wrong. It skips a step, sounds fluent, and the task still looks complete. A score for the whole conversation can't see that.</p><p><strong>Score each workflow node instead of the whole conversation.</strong> A versioned test-case suite, adversarial "antibot" prompts written to push the agent off-flow, and a rubric that reports which workflow nodes get skipped in each batch. Regression gating stops a prompt fix from breaking a case that was already solved.</p><p>Failure frequency turned into a ranked fix list. Regressions get caught before a tenant finds them.</p></article><article id="rules"><h3>Raising instruction adherence without a bigger model</h3><p>Enterprise agents fail on adherence long before they fail on intelligence. Give a policy prompt twelve rules and it reliably loses rules four through nine somewhere mid-conversation.</p><p><strong>Fix adherence in the architecture before rewording the prompt.</strong> Split monolithic prompts into explicit flow nodes with their own context, constrain tool schemas so the model can't improvise a shape, put deterministic guardrails on the branches that carry real risk, and let node-level evals point at exactly which rule is being dropped.</p><p>Off-policy behaviour became a list we could measure and work through, where before it was a reason to pay for a more expensive model.</p></article><article id="cost"><h3>Making cost per interaction a roadmap constraint</h3><p>An agent's unit economics are set at the architecture layer. If revenue per inference doesn't clear cost per interaction at real concurrency, no product work further down saves it.</p><p><strong>Judge every option on the cost–latency curve at real concurrency.</strong> Comparative simulations across model choice, speech vendors and pipeline configuration, with cheap traffic routed to small models and the frontier model kept for the turns that need it.</p><p>Cut the per-minute production cost of the full stack to <b>a fraction of where it started</b>, which changed which customer segments we could afford to serve at all.</p></article><article id="knowledge"><h3>Grounding that non-engineers can own</h3><p>Most off-policy answers trace back to missing or stale knowledge. And every knowledge fix went through engineering, so the people who actually knew the policy couldn't apply it.</p><p><strong>Ship the knowledge layer as a product surface.</strong> Document ingestion, entity and relationship extraction into a knowledge graph, versioned KB updates and retrieval at answer time, behind an interface a tenant ops team can run without a deploy.</p><p>Off-policy responses fell, and knowledge ownership moved to the teams closest to the policy.</p></article><p class="cross">Continue with <a href="#speed">speech models</a> and <a href="#callers">a voice agent for Indian callers</a>.</p>
+ <footer><a href="#collection">Collection</a><a href="#voice">Read next / Is it fast enough?</a></footer>
+ </div>
+</section>
+<section id="voice" class="chapter" aria-labelledby="title-voice">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a><div class="folio wine">Volume II</div>
+ <nav aria-label="Chapter index"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-voice">Is it fast enough?</h2>
+ <div id="meter">
+<p class="intro">What has to happen before the customer hears an answer</p>
+<div class="controls enhanced"><div role="group" aria-label="Turn type"><button data-mode="voice" aria-pressed="true">Voice</button><button data-mode="text" aria-pressed="false">Text</button></div>
+<button class="run">Run turn</button></div>
+<div aria-live="polite"><div class="budget" id="voice-turn">
+ <h3>Voice <span>1,050 ms</span></h3>
+ <div class="measure" aria-hidden="true"><div class="graduation"></div><div class="bars" style="width:87.50000%"><i style="flex:180"></i><i style="flex:220"></i><i style="flex:510"></i><i style="flex:140"></i></div><div class="arm" style="width:87.50000%"><i></i></div>
+ <div class="scale"><span>0</span><span>300</span><span>600</span><span>900</span><span>1,200 ms</span></div></div>
+ <ol><li><span>Detect pause</span><b>180 ms</b></li><li><span>Transcribe</span><b>220 ms</b></li><li><span>Retrieve and reason</span><b>510 ms</b></li><li><span>Speak</span><b>140 ms</b></li></ol></div>
+<div class="budget" id="text-turn">
+ <h3>Text <span>950 ms</span></h3>
+ <div class="measure" aria-hidden="true"><div class="graduation"></div><div class="bars" style="width:79.16667%"><i style="flex:90"></i><i style="flex:420"></i><i style="flex:260"></i><i style="flex:180"></i></div><div class="arm" style="width:79.16667%"><i></i></div>
+ <div class="scale"><span>0</span><span>300</span><span>600</span><span>900</span><span>1,200 ms</span></div></div>
+ <ol><li><span>Retrieve</span><b>90 ms</b></li><li><span>Reason</span><b>420 ms</b></li><li><span>Tool call</span><b>260 ms</b></li><li><span>Compose</span><b>180 ms</b></li></ol></div></div>
+<p class="caption">Illustrative timings, not a benchmark. Roughly one second, and every feature anyone asks for gets paid for out of it. Voice pays twice, because it also has to listen and speak.</p>
+</div><article id="speed"><h3>Cascaded pipeline vs. native speech-to-speech</h3><p>Speech-to-speech models collapse the latency ladder, and in exchange they give up the observability and per-hop control of a cascaded VAD→STT→LLM→TTS pipeline.</p><p><strong>Price the trade instead of benchmarking it.</strong> Set what you lose in barge-in control, dialogue-state inspection and per-hop debugging against what you gain in turn latency, and decide per agent class instead of once for everything.</p><p>Shipped as a per-class roadmap decision: which agent classes could move to speech-to-speech, and which had to keep the cascade.</p></article>
+ <footer><a href="#collection">Collection</a><a href="#listening">Read next / The daily listening room</a></footer>
+ </div>
+</section>
+<section id="listening" class="chapter" aria-labelledby="title-listening">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a><div class="folio pine">Volume III</div>
+ <nav aria-label="Chapter index"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-listening">The daily listening room</h2>
+ <p>After reading Hamel Husain's field guide to improving AI products, I wanted the whole team to hear the agent for themselves.</p><p>Everyone (marketing, engineering, sales) spent an hour a day on customer and test calls, each noting at least five things that worked and ten that didn't. For a weak reply we'd record three spoken versions, vote A, B or C, and the winner went into the prompt.</p><p>Engineers heard pipeline problems first. Marketing heard what sounded unnatural to a caller.</p><article id="callers"><h3>A voice agent for Indian callers, without waiting for the next model</h3><p>Indian callers say "haan", "hmm" and "accha" to show they're listening, switch languages mid-sentence, and notice every mispronounced name. Frontier models were heavy, costly and slow for enterprises to adopt, so waiting for one to fix this wasn't a plan.</p><p><strong>Build the harness around the model.</strong> Pronunciation dictionaries, language switching, a path-corrector guardrail agent that pulls a drifting call back on track, an Indian voice test harness with in-house evals, and a planner agent so forward-deployed engineers could build a bot without an engineer.</p><p>New bots stopped queueing behind engineering.</p></article>
+ <footer><a href="#collection">Collection</a><a href="#people">Read next / How I hire</a></footer>
+ </div>
+</section>
+<section id="people" class="chapter" aria-labelledby="title-people">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a><div class="folio ocean">Volume IV</div>
+ <nav aria-label="Chapter index"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-people">How I hire</h2>
+ <p class="intro">Nugget's team grew from 20 to 200 while I was there. These are the habits from that stretch I'd bring to the next team.</p><article id="hiring"><h3>I stopped filtering on college</h3><p>I went to an IIT, and I used to favour tier-1 and tier-2 colleges when I hired.</p><p>A business analyst from a local college, hired at lower pay than the rest of us. He tested the agent with his friends, argued with everyone and kept going well past his role. He never pushed for his own visibility, so I pushed for it in a feedback cycle. He went from business analyst to product analyst to generalist, and he made me work harder too.</p><p>I look at how someone tests and argues before I look at where they studied.</p></article><article id="tomorrow"><h3>Bring it back tomorrow</h3><p>In my second month in product I spent two or three nights on a group-ordering flow modelled on China's largest food app. A leader stopped me fifteen minutes and three or four screens in: "please do this again and bring it back tomorrow, it's far too complex for the Indian user." What shipped was much simpler.</p><p>I show a flow to non-technical colleagues before any expert sees it.</p></article><p class="cross">Read about <a href="#listening">the daily listening room</a>.</p>
+ <footer><a href="#collection">Collection</a><a href="#breakfast">Read next / The chole bhature call</a></footer>
+ </div>
+</section>
+<section id="breakfast" class="chapter" aria-labelledby="title-breakfast">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a><div class="folio wine">Volume V</div>
+ <nav aria-label="Chapter index"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-breakfast">The chole bhature call</h2>
+ <p>Ranking, ads and a new category at Blinkit and Zomato, after a product internship at Zomato in 2023. Blinkit, Zomato and Nugget all belong to Eternal, so every move was an internal one: one company, three businesses, and each move came with more to own.</p><p>The habit I kept from those years came from a VP who took my laptop, ran the SQL himself, and then phoned a chole bhature stall owner. Breakfast in India happens at street stalls, and our data could only see the people who already ordered in the app.</p><p>Since then I try to put a face and a behaviour behind every metric I'm handed.</p><p class="cross">On my reading shelf, <a href="#christensen">Jobs to Be Done</a>.</p>
+ <footer><a href="#collection">Collection</a><a href="#reading">Read next / Reading &amp; field notes</a></footer>
+ </div>
+</section>
+<section id="reading" class="chapter" aria-labelledby="title-reading">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a><div class="folio pine">Volume VI</div>
+ <nav aria-label="Chapter index"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-reading">Reading &amp; field notes</h2>
+ <p class="intro">Reading that changed how I work</p><article><h3>Hamel Husain</h3><p>His field guide to improving AI products. It's where the <a href='#listening'>daily listening room</a> came from.</p></article>
+<article><h3>Donella Meadows</h3><p>Leverage Points. It's why I ship in layers: banners and copy first, ranking logic next, the full flow last.</p></article>
+<article id="christensen"><h3>Clayton Christensen</h3><p>Jobs to Be Done. The job was breakfast, and it happened at a <a href='#breakfast'>street stall</a> long before it happened in an app.</p></article>
+<article><h3>Patrick Collison</h3><p>Fast. A list of ambitious things people built quickly, and my answer when a plan starts taking longer than the build.</p></article>
+<article><h3>Physics of Startups</h3><p>How to build something people want.</p></article>
+<div id="notes"><h3 class="part">Field notes</h3><p class="intro">Production work sits behind a login, so I write up what I learned building it. A new field note goes out on LinkedIn every Monday and Thursday from 4 January 2027, and each one links from here once it's live.</p><article><time>Mon 4 Jan</time><h3>"haan" was enough</h3><p>The small words Indian callers use to say they're still listening, and what a voice agent has to do with them.</p></article>
+<article><time>Thu 7 Jan</time><h3>I went to IIT, and I used to assume…</h3><p>The analyst who changed how I hire.</p></article>
+<article><time>Mon 11 Jan</time><h3>The VP who took my laptop</h3><p>A phone call to a chole bhature stall, and why my data could only see people who had already opened the app.</p></article>
+<article><time>Thu 14 Jan</time><h3>The daily listening room</h3><p>An hour a day, the whole team, listening to the agent, and what each function heard.</p></article>
+<article><time>Mon 18 Jan</time><h3>Bring it back tomorrow</h3><p>The review that taught me to show a flow to non-experts first.</p></article>
+<article><time>Thu 21 Jan</time><h3>Right number, wrong policy</h3><p>A voice agent quotes the new interest rate correctly to a borrower it doesn't apply to, and who should get to say the knowledge is right.</p></article>
+<article><time>Mon 25 Jan</time><h3>Three businesses, one company</h3><p>Ads at Blinkit, consumer product at Zomato, voice AI at Nugget, all inside Eternal, and who I was building for each time.</p></article>
+<article><time>Thu 28 Jan</time><h3>LLMflation, and why cost per minute belongs on the roadmap</h3><p>The LLM keeps getting cheaper. The rest of a voice minute still has a bill.</p></article>
+</div>
+ <footer><a href="#collection">Collection</a><a href="#experience">Read next / Experience</a></footer>
+ </div>
+</section>
+<section id="experience" class="chapter" aria-labelledby="title-experience">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a>
+ <nav aria-label="Chapter index"><a href="#experience">Experience</a><a href="#about">About me</a><a href="#stack">Technical stack</a><a href="#notes">Field notes</a><a href="#offline">Offline</a><a href="#contact">Contact</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-experience">Experience</h2>
+ <p class="intro">Blinkit, Zomato and Nugget all belong to Eternal Ltd., so those moves were internal: a little over two years at one company after a 2023 internship there, and each move came with more to own. In November 2026 I joined a stealth startup as its founding PM.</p><article><h3>Stealth</h3><b>Founding product manager</b><time>Nov 2026 to present</time><ul>
+            <li>Founding PM on a proactive AI agent for personal finance in India. It speaks up before it's asked and can use a computer to get things done. I work on the agent's harness, how it's tested, and the beta feedback loop with real users.</li>
+            <li>Made readability a product rule: a reading-level target the agent writes to, scored outside the model, then checked in comprehension tests with real users.</li>
+            <li>100+ calls so far with people about their money.</li>
+          </ul></article>
+<article><h3><a href="https://www.nugget.com/">Nugget</a>, Eternal</h3><b>Founding product manager, AI</b><time>Dec 2025 – Oct 2026</time><ul>
+            <li>Owned 0→1 product strategy for a voice-first enterprise AI agent platform: orchestration, prompt and context architecture, retrieval and knowledge layer, model selection, inference infrastructure, evals, analytics.</li>
+            <li>Ran sprint planning and delivery across a 50-person engineering org, from problem statement to solution definition to a measurable outcome.</li>
+            <li>The team grew from 20 to 200 while I was there.</li>
+          </ul></article>
+<article><h3>Zomato, Eternal</h3><b>Product, consumer &amp; monetization</b><time>Mar – Dec 2025</time><ul>
+            <li>Shipped a GenAI voice agent for rider onboarding and support (policy education, earnings clarity, issue resolution), cutting onboarding friction, support ticket volume and time to first delivery.</li>
+            <li>Introduced ETA-driven ML ranking across homepage, search and listings, optimising jointly for distance, live ETA and rider density: <b>+4.5%</b> menu-to-cart.</li>
             <li>Created a breakfast and coffee category from zero with Starbucks, Blue Tokai and Third Wave: <b>+42%</b> category orders, <b>+30%</b> morning-hour engagement.</li>
-            <li>Built automated in-app ad assets for merchant promotions; redesigned promo and bank-offer journeys homepage→cart for <b>+11%</b> CTR, <b>+18%</b> redemption.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="meta"><b>jul 2024 – mar 2025</b>blinkit<br>eternal ltd.</div>
-        <div class="body">
-          <h3>product analyst — b2b &amp; monetization</h3>
-          <ul>
+            <li>Built automated in-app ad assets for merchant promotions; redesigned promo and bank-offer journeys from homepage to cart for <b>+11%</b> CTR, <b>+18%</b> redemption.</li>
+          </ul></article>
+<article><h3>Blinkit, Eternal</h3><b>Product analyst, B2B &amp; monetization</b><time>Jul 2024 – Mar 2025</time><ul>
             <li>Led the 0→1 Google Performance Max integration with Blinkit Ads, automating ML-driven bidding: <b>−60%</b> advertiser activation time.</li>
             <li>Launched self-serve advertiser onboarding, cutting turnaround from 7 days to under 24 hours and recovering <b>45%</b> of previously blocked revenue.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="meta"><b>jun – nov 2023</b>zomato<br>internship</div>
-        <div class="body">
-          <h3>product analyst</h3>
-          <ul>
+          </ul></article>
+<article><h3>Zomato internship</h3><b>Product analyst</b><time>Jun – Nov 2023</time><ul>
             <li>Built recommendation pipelines and chatbot features in Python on internal ML tooling; deployed a dynamic ETA prediction model for <b>+12pp</b> accuracy and 2.5 min lower ETAs.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="meta"><b>2020 – 2024</b>iit ropar</div>
-        <div class="body">
-          <h3>b.tech, computer science &amp; engineering</h3>
-          <ul>
+          </ul></article>
+<article><h3>IIT Ropar</h3><b>B.tech, computer science &amp; engineering</b><time>2020 – 2024</time><ul>
             <li>CGPA 8.48. General Secretary (elected); Head, Debate Society.</li>
-            <li>Inter-IIT Engineers Conclave 2022 (1st) · ShARE National Case Challenge, 848 teams (1st) · National Parliamentary Debate (winner) · Top 7% scholarship ×3.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+            <li>Inter-IIT Engineers Conclave 2022 (1st). ShARE National Case Challenge, 848 teams (1st). National Parliamentary Debate (winner). Top 7% scholarship ×3.</li>
+          </ul></article>
 
-  <!-- ============ 05 STACK ============ -->
-  <div class="panel" id="p-stack" tabindex="-1">
-    <div class="rule"><b>05</b> stack</div>
-    <p class="lead">what i can hold my own on with <span class="u">your engineers</span>.</p>
-    <p class="sub">Six areas where I'd expect an engineer to push. Ask about any of them.</p>
+ <footer><a href="#collection">Collection</a><a href="#about">Read next / About me</a></footer>
+ </div>
+</section>
+<section id="about" class="chapter" aria-labelledby="title-about">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a>
+ <nav aria-label="Chapter index"><a href="#experience">Experience</a><a href="#about">About me</a><a href="#stack">Technical stack</a><a href="#notes">Field notes</a><a href="#offline">Offline</a><a href="#contact">Contact</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-about">About me</h2>
+ <article id="habits"><h3>How do you know which part is broken?</h3><p>I take it apart until I do. An agent that goes wrong doesn't crash. It sounds fluent, quietly skips a step, and the conversation still looks fine from the outside, so I read the transcripts turn by turn until I can name the step it dropped.</p><p>Before I joined Nugget I spent hours trying to break its bot: it repeated itself, skipped lines, and missed the "haan" and "hmm" that Indian callers use to say they're still listening. Most of what I've built came out of that habit.</p><p>I built the testing system because I was tired of guessing. I moved the company-knowledge layer into a screen the support team edits themselves, so a policy change no longer waits on an engineering ticket. And I build the prototype myself before I write the document.</p></article><p class="cross">Read <a href="#owns">what I own</a>, <a href="#breakfast">how I got here</a> or my <a href="#experience">experience</a>.</p>
+ <footer><a href="#collection">Collection</a><a href="#stack">Read next / Technical stack</a></footer>
+ </div>
+</section>
+<section id="stack" class="chapter" aria-labelledby="title-stack">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a>
+ <nav aria-label="Chapter index"><a href="#experience">Experience</a><a href="#about">About me</a><a href="#stack">Technical stack</a><a href="#notes">Field notes</a><a href="#offline">Offline</a><a href="#contact">Contact</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-stack">Technical stack</h2>
+ <p class="intro">Six areas where I'd expect an engineer to push. Ask about any of them.</p><article><h3>Agent systems</h3><p>Agentic workflow and tool-calling design, prompt and context architecture, multi-step orchestration, dialogue and task state, guardrails, red-teaming.</p></article>
+<article><h3>Evals, adherence</h3><p>Eval harness design, node-level rubric scoring, adversarial suites, regression gating, failure-frequency analysis, promotion criteria for model changes.</p></article>
+<article><h3>Models, inference</h3><p>Model selection and routing, open-weight model evaluation, RAG and knowledge-graph grounding, cost-per-interaction and p95 latency work at concurrency.</p></article>
+<article><h3>Voice</h3><p>VAD, STT, TTS, native speech-to-speech, barge-in and turn-taking, pronunciation and language switching for Indian callers, concurrency and reliability at scale, observability.</p></article>
+<article><h3>Data, experiments</h3><p>SQL, Trino/Presto, Python (Pandas, NumPy), A/B testing and experiment design, Tableau, Power BI.</p></article>
+<article><h3>Build</h3><p>Figma, Cursor, Replit, Lovable: enough to ship the prototype myself instead of describing it.</p></article>
 
-    <div class="kit">
-      <div class="r"><div class="k">agent systems</div><div class="v">Agentic workflow and tool-calling design, prompt and context architecture, multi-step orchestration, dialogue and task state, guardrails, red-teaming.</div></div>
-      <div class="r"><div class="k">evals · adherence</div><div class="v">Eval harness design, node-level rubric scoring, adversarial suites, regression gating, failure-frequency analysis, promotion criteria for model changes.</div></div>
-      <div class="r"><div class="k">models · inference</div><div class="v">Model selection and routing, open-weight model evaluation, RAG and knowledge-graph grounding, cost-per-interaction and p95 latency work at concurrency.</div></div>
-      <div class="r"><div class="k">voice</div><div class="v">VAD, STT, TTS, native speech-to-speech, barge-in and turn-taking, concurrency and reliability at scale, observability.</div></div>
-      <div class="r"><div class="k">data · experiments</div><div class="v">SQL, Trino/Presto, Python (Pandas, NumPy), A/B testing and experiment design, Tableau, Power BI.</div></div>
-      <div class="r"><div class="k">build</div><div class="v">Figma, Cursor, Replit, Lovable — enough to ship the prototype myself instead of describing it.</div></div>
-    </div>
-  </div>
-
-  <!-- ============ 06 OFFLINE ============ -->
-  <div class="panel" id="p-offline" tabindex="-1">
-    <div class="rule"><b>06</b> offline</div>
-    <p class="lead">away from the keyboard, mostly <span class="u">outside and slightly out of breath</span>.</p>
-    <p class="sub">All five are long-horizon, feedback-loop pursuits where you cannot fake the preparation. That isn't a coincidence — it's the same reason I like evals.</p>
-
-    <div class="hobs">
-      <div class="hob">
-        <div class="k"><b>running</b>road · half</div>
-        <div class="v">
+ <footer><a href="#collection">Collection</a><a href="#offline">Read next / Away from the keyboard</a></footer>
+ </div>
+</section>
+<section id="offline" class="chapter" aria-labelledby="title-offline">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a>
+ <nav aria-label="Chapter index"><a href="#experience">Experience</a><a href="#about">About me</a><a href="#stack">Technical stack</a><a href="#notes">Field notes</a><a href="#offline">Offline</a><a href="#contact">Contact</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-offline">Away from the keyboard</h2>
+ <p class="intro">All five are long-horizon pursuits with honest feedback, where you can't fake the preparation. Probably the same reason I like evals.</p><article id="running"><h3>Running</h3>
           <p>Distance running, structured around a race calendar. Long slow weeks, one hard session, and a taper I always want to cut short.</p>
-          <span class="stat">half marathon pb — <b>1:57</b></span>
-        </div>
-      </div>
-      <div class="hob">
-        <div class="k"><b>hyrox</b>hybrid racing</div>
-        <div class="v">
-          <p>Eight one-kilometre runs interleaved with eight functional stations. Pacing is the entire sport — go too hard on the sled and the run you owe afterwards collects the debt with interest.</p>
-          <span class="stat">hyrox pb — <b>1:52</b></span>
-        </div>
-      </div>
-      <div class="hob">
-        <div class="k"><b>hiking</b>multi-day</div>
-        <div class="v">
-          <p>Multi-day trails when the leave gets approved, and whatever is reachable from Delhi on a weekend when it doesn't.</p>
-        </div>
-      </div>
-      <div class="hob">
-        <div class="k"><b>bouldering</b>indoor</div>
-        <div class="v">
-          <p>The appeal is that a problem you can't do is completely unambiguous about it. You either stick the move or you don't — no stakeholder alignment required.</p>
-        </div>
-      </div>
-      <div class="hob">
-        <div class="k"><b>music</b>always on</div>
-        <div class="v">
+          <span class="stat">Half marathon PB <b>1:57</b></span>
+        </article><article id="hyrox"><h3>Hyrox</h3>
+          <p>Eight one-kilometre runs interleaved with eight functional stations. Pacing is the entire sport: go too hard on the sled and the run you owe afterwards collects the debt with interest.</p>
+          <span class="stat">Hyrox PB <b>1:52</b></span>
+        </article><article id="hiking"><h3>Hiking</h3>
+          <p>Multi-day trails when the leave gets approved, and whatever is reachable from Bengaluru on a weekend when it doesn't.</p>
+        </article><article id="bouldering"><h3>Bouldering</h3>
+          <p>The appeal is that a problem you can't do is completely unambiguous about it. You either stick the move or you don't, and no stakeholder alignment is required.</p>
+        </article><article id="music"><h3>Music</h3>
           <p>A permanent background process. Deep in one genre for a few months, then abruptly somewhere else entirely.</p>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ============ CONTACT ============ -->
-  <div class="panel" id="p-contact">
-    <div class="rule"><b>07</b> contact</div>
-    <p class="lead">show me an agent that isn't working and i'll tell you <span class="u">which of the four numbers</span> is the reason.</p>
-    <p class="sub">Send a failing trace, a spec, a demo link, or one paragraph on what's going wrong. What comes back is an actual read — which failure class it looks like, what I'd measure first, and what I'd stop building — not an invitation to book a call. And if what you're building needs someone who owns those four numbers full time rather than someone with an opinion about them, say so, and we'll talk about it properly.</p>
-    <div class="links">
-      <a class="p" href="mailto:hello@janmeet.pm"><span class="k">email</span><span class="v">hello@janmeet.pm</span></a>
-      <a href="https://linkedin.com/in/janmeet-s-makkar" target="_blank" rel="noopener"><span class="k">linkedin</span><span class="v">/in/janmeet-s-makkar</span></a>
-      <a href="resume.pdf" target="_blank" rel="noopener"><span class="k">résumé</span><span class="v">resume.pdf</span></a>
-    </div>
-  </div>
-
-  <div class="status">
-    <span class="hl">breaking whatever shipped this week</span>
-    <span class="who">janmeet-s-makkar</span>
-    <span id="st-tab">01/07 about</span>
-    <span>ist utc+5:30</span>
-  </div>
-
-</div>
-
+        </article>
+ <footer><a href="#collection">Collection</a><a href="#contact">Read next / Show me an agent that isn’t working</a></footer>
+ </div>
+</section>
+<section id="contact" class="chapter" aria-labelledby="title-contact">
+ <aside><a class="back" href="#collection"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M19 8H2m6-6L2 8l6 6"/></svg>Collection</a>
+ <nav aria-label="Chapter index"><a href="#experience">Experience</a><a href="#about">About me</a><a href="#stack">Technical stack</a><a href="#notes">Field notes</a><a href="#offline">Offline</a><a href="#contact">Contact</a></nav></aside>
+ <div class="page">
+ <h2 tabindex="-1" id="title-contact">Show me an agent that isn’t working</h2>
+ <p>Send a failing trace, a spec, a demo link, or one paragraph on what's going wrong. You'll get an actual read back: which failure class it looks like, what I'd measure first, and what I'd stop building. And if what you're building needs someone who owns those four numbers full time, say so, and we'll talk about it properly.</p><p><a class="mail" href="mailto:hello@janmeet.pm">hello@janmeet.pm</a></p><div class="extras"><a href="https://linkedin.com/in/janmeet-s-makkar">LinkedIn</a><a href="https://janmeet.pm/resume.pdf">Résumé (PDF)</a><a href="#collection">Back to collection</a></div>
+ <footer><a href="#collection">Collection</a></footer>
+ </div>
+</section>
+</main>
 <script>
-(function(){
-/* ---------------- theme ---------------- */
-var root=document.documentElement, btn=document.getElementById('themebtn');
-var STORE=true; // persists the light/dark choice via localStorage in production
-function apply(m){
-  root.setAttribute('data-theme',m);
-  btn.textContent='theme: '+m;
-  if(STORE){try{localStorage.setItem('theme',m);}catch(e){}}
-}
-var init='dark';
-if(STORE){try{var s=localStorage.getItem('theme');if(s)init=s;}catch(e){}}
-apply(init);
-btn.addEventListener('click',function(){
-  apply(root.getAttribute('data-theme')==='dark'?'light':'dark');
-});
+const one = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const menu = one('.contents');
+const home = one('#collection');
+const chapters = all('.chapter');
 
-/* ---------------- sections: one page, the nav scrolls ----------------
-   Every panel is in the document. Nav items scroll to their section; a
-   scroll listener owns the active item, the chrome path and the status
-   counter, so those stay honest whether you clicked or scrolled. ?tab=
-   deep links still work — they resolve to a scroll position. */
-var tabs=[].slice.call(document.querySelectorAll('nav.cmds button'));
-var names={about:'01/07 about',systems:'02/07 systems',artifacts:'03/07 artifacts',
-           experience:'04/07 experience',stack:'05/07 stack',offline:'06/07 offline',
-           contact:'07/07 contact'};
-var order=['about','systems','artifacts','experience','stack','offline','contact'];
-var current=null;
-
-/* Height of the pinned top bar. Measured, not hardcoded: it is 86px with
-   Plex Mono loaded and shorter without it, and on a phone the nav moves into
-   a fixed drawer so the bar is chrome-only. Feeds scroll-margin (via --stick)
-   and the scrollspy line, so a nav jump lands a section rule just below the
-   bar rather than behind it. --chrome-h positions the phone drawer. */
-var stickH=86;
-function measureStick(){
-  var bar=document.querySelector('.topbar'), chrome=document.querySelector('.chrome');
-  stickH=Math.round(bar?bar.offsetHeight:86);
-  document.documentElement.style.setProperty('--stick',stickH+'px');
-  if(chrome) document.documentElement.style.setProperty('--chrome-h',chrome.offsetHeight+'px');
-}
-
-function mark(name){
-  if(!names[name]||name===current) return;
-  current=name;
-  tabs.forEach(function(b){b.classList.toggle('on',b.dataset.tab===name);});
-  document.getElementById('cwd').textContent=name;
-  document.getElementById('st-tab').textContent=names[name];
-  try{history.replaceState(null,'','?tab='+name);}catch(e){}
-}
-
-function show(name,scroll){
-  if(!names[name]) name='about';
-  var el=document.getElementById('p-'+name);
-  mark(name);
-  setNav(false);
-  /* Going to a section opens it and folds the rest: a nav jump is a
-     destination, and leaving the previous section expanded behind you is how
-     the phone quietly grows back into one long scroll. Tapping a rule
-     directly is the additive gesture — that one leaves the others alone.
-     The animation is suppressed for the jump, because scrollIntoView has to
-     measure a layout that is finished, not one that is 30% through easing. */
-  if(folding()){
-    document.body.classList.add('nofoldanim');
-    order.forEach(function(n){fold(n,n===name);});
-    requestAnimationFrame(function(){document.body.classList.remove('nofoldanim');});
+// The static edition contains every chapter. Enhance ordinary fragment links
+// so each one also works as a standalone reading view.
+let lastBook, opening;
+function render(id, moveFocus=true){
+  const target=document.getElementById(id);
+  const chapter=target?.closest('.chapter');
+  home.hidden=!!chapter;
+  document.body.classList.toggle('reading',!!chapter);
+  for(const section of chapters) section.hidden=section!==chapter;
+  for(const a of all('aside nav a')){
+    if(a.hash==='#'+chapter?.id) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
   }
-  if(scroll&&el) el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
-}
-tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.tab,true);});});
-
-/* active section = the last one whose top has passed under the sticky bars */
-var spyRaf=null;
-function spy(){
-  spyRaf=null;
-  var line=stickH+8, name=order[0];
-  for(var i=0;i<order.length;i++){
-    var el=document.getElementById('p-'+order[i]);
-    if(el&&el.getBoundingClientRect().top<=line) name=order[i];
-  }
-  /* the end of the document belongs to the last section, not to whatever
-     happens to still be crossing the line — but only if that section is open.
-     Folded, the whole page can be shorter than the viewport, and this rule
-     would hand every scroll position to contact. */
-  var last=panels[order[order.length-1]];
-  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4
-     && !(last&&last.p.classList.contains('folded'))) name=order[order.length-1];
-  mark(name);
-
-  var max=document.documentElement.scrollHeight-window.innerHeight;
-  root.style.setProperty('--prog',(max>2?Math.min(100,window.scrollY/max*100):0).toFixed(2)+'%');
-}
-window.addEventListener('scroll',function(){if(!spyRaf)spyRaf=requestAnimationFrame(spy);},{passive:true});
-
-/* ---------------- phone: sections fold ----------------
-   Seven stacked sections is a dozen screens of scroll on a phone, and the
-   shape of the site is only legible once you've scrolled all of it. Folded,
-   the page opens as a listing. Structure is built on every viewport so there
-   is exactly one DOM; the media query decides whether folds apply, and the
-   buttons are `disabled` above 620px so desktop keeps a plain rule.
-   No JS, no folds — every section stays open, as before. */
-var FOLD_Q=window.matchMedia('(max-width:620px)');
-var panels={}, openNames={};
-function folding(){return FOLD_Q.matches;}
-/* the breakpoint is watched twice on purpose: the debounced resize handler
-   below is the one that always fires, and `change` is the one that fires
-   immediately. syncFolds() is idempotent, so double-firing costs nothing. */
-if(FOLD_Q.addEventListener) FOLD_Q.addEventListener('change',function(){syncFolds();measureStick();});
-
-order.forEach(function(name){
-  var p=document.getElementById('p-'+name);
-  if(!p) return;
-  var head=p.querySelector('.rule');
-  if(!head) return;
-
-  /* everything after the section rule becomes the foldable body. A panel can
-     hold further .rule elements (fig. 1 in about) — those travel inside. */
-  var wrap=document.createElement('div'); wrap.className='pbody-w';
-  var body=document.createElement('div'); body.className='pbody'; body.id='b-'+name;
-  wrap.appendChild(body);
-  while(head.nextSibling) body.appendChild(head.nextSibling);
-  p.appendChild(wrap);
-
-  var btn=document.createElement('button');
-  btn.type='button';
-  btn.className=head.className+' rule-t';
-  btn.innerHTML=head.innerHTML+'<i class="tw" aria-hidden="true">+</i>';
-  btn.setAttribute('aria-controls',body.id);
-  head.parentNode.replaceChild(btn,head);
-
-  panels[name]={p:p,btn:btn,tw:btn.querySelector('.tw')};
-  btn.addEventListener('click',function(){
-    if(!folding()) return; /* the button is also `disabled` above 620px */
-    var open=p.classList.contains('folded');
-    fold(name,open);
-    /* closing a section you are inside pulls the page up under you; put its
-       rule back under the bar so the scroll position stays meaningful */
-    if(!open){
-      var top=btn.getBoundingClientRect().top;
-      if(top<stickH) window.scrollTo(0,window.scrollY+top-stickH-8);
+  document.title=(chapter ? chapter.querySelector('h2').textContent+' | ' : '')+'Janmeet Singh Makkar | AI product manager for agents, from the harness to the evals';
+  if(chapter){
+    const heading=target.querySelector('h2,h3') || chapter.querySelector('h2');
+    if(moveFocus){
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
     }
-    mark(name);
-    if(!spyRaf)spyRaf=requestAnimationFrame(spy);
-  });
-});
-
-function fold(name,open){
-  var e=panels[name];
-  if(!e) return;
-  openNames[name]=!!open;
-  e.p.classList.toggle('folded',!open);
-  e.btn.setAttribute('aria-expanded',open?'true':'false');
-  e.tw.textContent=open?'−':'+';
-  /* the ladder sizes itself to the width it can measure, which is zero while
-     about is folded. Re-fit once it is on screen. */
-  if(name==='about'&&open&&mode) requestAnimationFrame(function(){
-    var w=fitW();
-    if(w!==lastW){lastW=w;render(mode,true);}
-  });
-}
-
-/* entering / leaving the breakpoint: restore the remembered open set, or drop
-   the folded state entirely so desktop is never left with a hidden section */
-function syncFolds(){
-  var on=folding();
-  /* never animate a fold the reader didn't ask for — not on load, not when the
-     viewport crosses the breakpoint. It also keeps the folded state from
-     depending on a transition completing, which a backgrounded tab will
-     happily leave paused mid-ease. */
-  document.body.classList.add('nofoldanim');
-  requestAnimationFrame(function(){document.body.classList.remove('nofoldanim');});
-  order.forEach(function(name){
-    var e=panels[name];
-    if(!e) return;
-    e.btn.disabled=!on;
-    if(on){ fold(name,openNames[name]===undefined?name==='about':openNames[name]); }
-    else{
-      e.p.classList.remove('folded');
-      e.btn.removeAttribute('aria-expanded');
-      e.tw.textContent='−';
+    if(chapter===target) window.scrollTo(0,0);
+    else target.scrollIntoView();
+  }else{
+    window.scrollTo(0,0);
+    if(moveFocus && lastBook){
+      lastBook.focus({preventScroll:true});
+      if(lastBook.getBoundingClientRect().top>innerHeight-80) lastBook.scrollIntoView({block:'center'});
     }
-  });
-}
-
-/* ---------------- mobile drawer ---------------- */
-var hamb=document.getElementById('hamb'), nav=document.getElementById('nav-cmds');
-function navOpen(){return document.body.classList.contains('navopen');}
-function setNav(open){
-  document.body.classList.toggle('navopen',open);
-  hamb.setAttribute('aria-expanded',open?'true':'false');
-  hamb.innerHTML=open?'&#215;':'&#8801;';
-}
-hamb.addEventListener('click',function(e){
-  e.stopPropagation();
-  var open=!navOpen();
-  setNav(open);
-  if(open){var f=nav.querySelector('button.on')||nav.querySelector('button');if(f)f.focus();}
-});
-document.addEventListener('click',function(e){
-  if(navOpen()&&!nav.contains(e.target)&&e.target!==hamb) setNav(false);
-});
-document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&navOpen()){setNav(false);hamb.focus();}
-});
-document.querySelectorAll('[data-go]').forEach(function(b){
-  b.addEventListener('click',function(){show(b.dataset.go,true);});
-});
-document.querySelectorAll('a[href^="?tab="]').forEach(function(a){
-  a.addEventListener('click',function(e){
-    e.preventDefault();
-    show(a.getAttribute('href').replace('?tab=',''),true);
-  });
-});
-
-/* ---------------- ASCII turn-budget meter ---------------- */
-var W=34; // bar cells — recomputed for narrow viewports by fitW()
-var LBL=16, MSW=7; // label cells, ms column cells
-var DATA={
-  text:{stages:[
-    {l:'retrieve',ms:90},{l:'reason',ms:420},{l:'tool call',ms:260},{l:'compose',ms:180}]},
-  voice:{stages:[
-    {l:'vad',ms:180},{l:'stt',ms:220},{l:'retrieve+reason',ms:510},{l:'tts',ms:140}]}
-};
-var mode='text', timer=null, lastW=0;
-var ladder=document.getElementById('ladder');
-var rmq=window.matchMedia('(prefers-reduced-motion: reduce)');
-var reduce=rmq.matches;
-/* flipping the OS setting mid-session used to leave the ladder typing */
-if(rmq.addEventListener) rmq.addEventListener('change',function(e){
-  reduce=e.matches;
-  render(mode,true);
-});
-/* The type-in is a one-shot reveal, not the ladder's idle behaviour. Every
-   other path into render() — modality switch, width re-fit, re-opening the
-   about fold — paints the finished state, because those are repeated actions
-   and replaying a ~900ms animation makes the control feel slow the second
-   time. */
-var typed=false;
-
-/* The row is LBL + W + 2 + MSW monospace cells wide. On a phone that
-   overran the frame and pushed the ms column off-screen behind a
-   horizontal scrollbar, so shrink the bar to whatever actually fits. */
-function fitW(){
-  var probe=document.createElement('span');
-  probe.className='lrow';
-  probe.style.position='absolute';
-  probe.style.visibility='hidden';
-  probe.textContent=rep('0',40);
-  ladder.appendChild(probe);
-  var cw=probe.getBoundingClientRect().width/40;
-  ladder.removeChild(probe);
-  if(!cw) return 34;
-  var pad=parseFloat(getComputedStyle(ladder).paddingLeft)+parseFloat(getComputedStyle(ladder).paddingRight);
-  var cells=Math.floor((ladder.clientWidth-pad)/cw);
-  return Math.max(12,Math.min(34,cells-LBL-2-MSW));
-}
-
-function pad(s,n){s=String(s);while(s.length<n)s+=' ';return s;}
-function lpad(s,n){s=String(s);while(s.length<n)s=' '+s;return s;}
-function rep(c,n){var o='';for(var i=0;i<n;i++)o+=c;return o;}
-
-function render(m,instant){
-  mode=m;
-  if(timer){clearInterval(timer);timer=null;}
-  W=fitW();lastW=W;
-  var st=DATA[m].stages;
-  var sum=st.reduce(function(a,s){return a+s.ms;},0);
-  var plan=st.map(function(s){
-    return {l:s.l,ms:s.ms,n:Math.max(1,Math.round(s.ms/sum*W))};
-  });
-
-  ladder.innerHTML='';
-  var rows=plan.map(function(p){
-    var el=document.createElement('span');
-    el.className='lrow';
-    ladder.appendChild(el);
-    return el;
-  });
-  var sumEl=document.createElement('span');
-  sumEl.className='lrow sum';
-  ladder.appendChild(sumEl);
-
-  function paint(i,filled){
-    var p=plan[i];
-    rows[i].innerHTML='<span class="lbl">'+pad(p.l,LBL)+'</span>'+
-      '<span class="bar">'+rep('█',filled)+'</span>'+
-      '<span class="rest">'+rep('·',p.n-filled)+rep(' ',W-p.n)+'</span>'+
-      '  <span class="ms">'+lpad(p.ms+'ms',MSW)+'</span>';
   }
-  function paintSum(done){
-    sumEl.innerHTML='<span class="lbl">'+pad('first token out',LBL)+'</span>'+
-      '<span class="bar">'+rep(done?'━':' ',done?W:0)+'</span>'+rep(' ',done?0:W)+
-      '  <span class="ms">'+lpad(sum+'ms',MSW)+'</span>';
-  }
-
-  if(reduce||instant){
-    plan.forEach(function(p,i){paint(i,p.n);});
-    paintSum(true);
+}
+function choose(id){
+  if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
+  render(id);
+}
+function finishOpening(){
+  if(!opening) return;
+  opening.remove();
+  opening=null;
+}
+function openBook(link){
+  lastBook=link;
+  const id=link.hash.slice(1);
+  if(reduce.matches || !Element.prototype.animate || !CSS.supports('transform-style','preserve-3d')){
+    choose(id);
     return;
   }
-  plan.forEach(function(p,i){paint(i,0);});
-  paintSum(false);
-
-  var i=0,f=0;
-  timer=setInterval(function(){
-    if(i>=plan.length){clearInterval(timer);timer=null;paintSum(true);return;}
-    f++;
-    paint(i,f);
-    if(f>=plan[i].n){i++;f=0;}
-  },26);
+  const spine=link.firstElementChild;
+  const rect=spine.getBoundingClientRect();
+  const h=Math.min(innerHeight*.76, innerWidth*1.12, 650), w=h*.7;
+  const x=(innerWidth-w)/2, y=(innerHeight-h)/2;
+  const stage=document.createElement('div');
+  opening=stage;
+  stage.className='opening';
+  stage.setAttribute('aria-hidden','true');
+  stage.innerHTML='<div class="veil"></div><div class="binding"><div class="leaf"></div><div class="board"><div class="cover cloth"><span></span><small>Janmeet Singh Makkar</small></div><div class="lining"></div></div></div>';
+  const binding=stage.querySelector('.binding'), board=stage.querySelector('.board');
+  const copy=spine.cloneNode(true), cover=stage.querySelector('.cover');
+  // Reuse the original foil die, even while the collection is out of view.
+  copy.querySelector('defs').remove();
+  cover.querySelector('span').textContent=spine.querySelector('.stamp').textContent;
+  cover.querySelector('small').before(copy.querySelector('.die').cloneNode(true));
+  const leaf=stage.querySelector('.leaf');
+  const volume=document.createElement('small');
+  volume.textContent='Volume '+spine.querySelector('.number').textContent;
+  leaf.append(volume,cover.querySelector('span').cloneNode(true),copy.querySelector('.die').cloneNode(true));
+  Object.assign(binding.style,{width:w+'px',height:h+'px',left:x+'px',top:y+'px'});
+  binding.style.setProperty('--dye',getComputedStyle(link).getPropertyValue('--dye'));
+  copy.style.width=rect.width*h/rect.height+'px';
+  for(const child of copy.children){
+    const original=spine.querySelector('.'+child.classList[0]);
+    const css=getComputedStyle(original);
+    for(const k of ['fontSize','marginTop','marginBottom','width']) child.style[k]=parseFloat(css[k])*h/rect.height+'px';
+  }
+  binding.prepend(copy);
+  document.body.append(stage);
+  const duration=1280;
+  const move=(element,frames)=>element.animate(frames,{duration,fill:'both'});
+  const start='translate3d('+(rect.right-x)+'px,'+(rect.top+rect.height/2-innerHeight/2)+'px,0) scale('+rect.height/h+') perspective(1800px) rotateY(90deg)';
+  const flight=move(binding,[
+    {transform:start,easing:'cubic-bezier(.27,.04,.16,1)'},
+    {transform:'translate3d(0,0,0) scale(1) perspective(1800px) rotateY(0deg)',offset:.53},
+    {transform:'translate3d(0,0,0) scale(1) perspective(1800px) rotateY(0deg)',offset:.80,easing:'ease-in'},
+    {transform:'translate3d(0,0,0) scale(1.08) perspective(1800px) rotateY(0deg)'}
+  ]);
+  move(stage.querySelector('.veil'),[{opacity:0},{opacity:1,offset:.41},{opacity:1,offset:.76},{opacity:0}]);
+  move(leaf,[{opacity:0},{opacity:0,offset:.41},{opacity:1,offset:.5},{opacity:1,offset:.80},{opacity:0,offset:.96}]);
+  move(stage.querySelector('.lining'),[{opacity:1,offset:.80},{opacity:0}]);
+  move(board,[{transform:'rotateY(0deg)'},{transform:'rotateY(0deg)',offset:.43,easing:'cubic-bezier(.4,0,.22,1)'},{transform:'rotateY(-155deg)',offset:.86},{transform:'rotateY(-176deg)'}]);
+  // The cover completely obscures the swap. Skip safely on a second input.
+  spine.style.opacity='0';
+  let swapped=false;
+  function swap(){
+    if(swapped) return;
+    swapped=true;
+    spine.style.opacity='';
+    choose(id);
+  }
+  stage.completeTurn=swap;
+  const timer=setTimeout(swap,duration*.48);
+  stage.cancelTurn=()=>{
+    clearTimeout(timer);
+    spine.style.opacity='';
+    finishOpening();
+  };
+  flight.onfinish=()=>{
+    if(opening!==stage) return;
+    swap();
+    finishOpening();
+  };
 }
-
-document.querySelectorAll('.seg button').forEach(function(b){
-  b.addEventListener('click',function(){
-    document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b);});
-    render(b.dataset.mode,true);
-  });
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(!menu.contains(event.target)||link) menu.open=false;
+  if(!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  opening?.cancelTurn();
+  if(link.classList.contains('book')) openBook(link);
+  else choose(link.hash.slice(1));
 });
-
-var rzTimer=null;
-window.addEventListener('resize',function(){
-  if(rzTimer)clearTimeout(rzTimer);
-  rzTimer=setTimeout(function(){
-    measureStick();
-    /* crossing 620px in either direction: restore the remembered open set, or
-       drop the folded state so desktop is never left with a hidden section.
-       This lives on resize rather than on a matchMedia change listener —
-       resize is the event that definitely fires, including for the phone
-       URL-bar collapse, and syncFolds() is idempotent. */
-    syncFolds();
-    var w=fitW();
-    if(w!==lastW){lastW=w;render(mode,true);}
-  },160);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Tab' && opening){opening.completeTurn();opening.cancelTurn()}
+  if(event.key==='Escape'){
+    if(menu.open){menu.open=false;menu.querySelector('summary').focus();return}
+    opening?.cancelTurn();
+    if(home.hidden) choose('collection');
+  }
 });
+reduce.addEventListener('change',()=>{
+  if(reduce.matches && opening){opening.completeTurn();opening.cancelTurn()}
+});
+window.addEventListener('hashchange',()=>{
+  opening?.cancelTurn();
+  render(location.hash.slice(1));
+});
+if('scrollRestoration' in history) history.scrollRestoration='manual';
 
-/* ---------------- boot ---------------- */
-var q=(location.search.match(/[?&]tab=([a-z]+)/)||[])[1]||'about';
-measureStick();
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measureStick);
-render('text',true);
-/* On a ?tab=contact deep link the meter used to type itself out offscreen and
-   the reader never saw the one animated element on the page. Reveal it when
-   it is in view, once. */
-(function(){
-  var meter=document.querySelector('.meter');
-  if(!meter||!window.IntersectionObserver){typed=true;return;}
-  var io=new IntersectionObserver(function(es){
-    if(!es[0].isIntersecting||typed) return;
-    typed=true;io.disconnect();
-    if(!reduce) render(mode,false);
-  },{threshold:.35});
-  io.observe(meter);
-})();
-/* exactly one section open on arrival: the deep-linked one, else about */
-order.forEach(function(n){openNames[n]=(n===q);});
-syncFolds();
-mark(q);
-if(q!=='about'){
-  var target=document.getElementById('p-'+q);
-  if(target) requestAnimationFrame(function(){target.scrollIntoView({behavior:'auto',block:'start'});});
+// Both turn types use the same engraved 1,200 ms scale.
+const run=one('.run');
+let frame;
+function stop(){
+  cancelAnimationFrame(frame);
+  for(const row of all('[data-active]')) row.removeAttribute('data-active');
+  for(const arm of all('.arm i')) arm.style.right='';
+  run.textContent='Run turn';
 }
-spy();
-})();
+function select(type){
+  stop();
+  for(const button of all('[data-mode]')) button.setAttribute('aria-pressed',button.dataset.mode===type);
+  for(const panel of all('.budget')) panel.hidden=panel.id!==type+'-turn';
+}
+for(const button of all('[data-mode]')) button.onclick=()=>select(button.dataset.mode);
+run.onclick=()=>{
+  stop();
+  const budget=one('.budget:not([hidden])');
+  const rows=[...budget.querySelectorAll('li')];
+  let total=0;
+  const ends=rows.map(row=>total+=parseInt(row.querySelector('b').textContent,10));
+  const needle=budget.querySelector('.arm i');
+  const start=performance.now();
+  run.textContent='Running';
+  let previous=-1;
+  function sweep(now){
+    const elapsed=now-start;
+    if(elapsed>=total){stop();return}
+    if(!reduce.matches) needle.style.right='calc('+(100-elapsed*100/total)+'% - 1px)';
+    const index=ends.findIndex(end=>elapsed<end);
+    if(index!==previous){
+      rows[previous]?.removeAttribute('data-active');
+      rows[index].setAttribute('data-active','');
+      previous=index;
+    }
+    frame=requestAnimationFrame(sweep);
+  }
+  frame=requestAnimationFrame(sweep);
+};
+select('voice');
+document.documentElement.classList.add('ready');
+const tab=new URLSearchParams(location.search).get('tab');
+const initial=location.hash.slice(1) || (tab==='artifacts'?'notes':tab);
+render(initial,false);
+if(initial) document.fonts.ready.then(()=>{if(!location.hash || location.hash==='#'+initial) render(initial,false)});
+
+
 </script>
 </body>
 </html>

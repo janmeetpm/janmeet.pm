@@ -44,6 +44,66 @@ to decide before porting, and what could not be verified: no spring was ever wat
 size, because the automation browser runs the page in a hidden tab where `requestAnimationFrame`
 is starved. The timings were measured against a synthetic clock instead.
 
+## 2026-12-25
+
+### 2026-12-25 21:00 IST — redesign: Editions replaces the terminal look
+
+The owner asked for an innovative design, inspired by quirky Awwwards sites, and then for
+"premium, not cartoonish". Three directions were prototyped in `experiments/` (Haan, Spines,
+Turntable), and a fourth, Editions, was built from Spines: six clothbound volumes in navy,
+wine and pine with gold lettering, EB Garamond and Albert Sans, and one book-opening motion.
+The terminal-datasheet look was retired because Anthropic's frontend-design guide lists its
+traits (hairline broadsheet, mono labels, middle-dot meta strings, near-black plus one accent)
+as generated-page defaults.
+
+- The first screen places him without a click: name, positioning, stealth role, Nugget role,
+  email, résumé, LinkedIn.
+- Positioning widened from "voice and chat agents" to "agents, from the harness to the evals"
+  (owner, 2026-12-25). The stealth role now reads as a proactive AI agent for personal finance
+  that can use a computer.
+- The turn-budget meter moved into Volume II as an engraved instrument; still illustrative.
+- All content from the refresh below carries over. With JavaScript off every chapter shows.
+- `og.png` is now a screenshot of the first screen (`tools/make-og.sh`);
+  `tools/og-template.html` removed. `DESIGN.md` and `CLAUDE.md` rewritten for Editions.
+
+Not done: `resume.pdf` (Nugget role) and `favicon.ico` (terminal cursor).
+
+### 2026-12-25 20:30 IST — wrangler.jsonc and .assetsignore: fix branch builds, stop serving repo docs
+
+Hosting is Cloudflare Workers static assets, not Pages. `main` deploys with
+`npx wrangler deploy`, which guessed a static config on its own; branch previews run
+`npx wrangler versions upload`, which doesn't guess and failed with "Missing entry-point to
+Worker script or to assets directory". `wrangler.jsonc` now names the assets directory, so both
+commands work. The same guess was serving the whole repo root: `CLAUDE.md`, `DESIGN.md`,
+`CHANGELOG.md` and `tools/` were all public at janmeet.pm. `.assetsignore` drops them (checked
+with `wrangler dev`: those paths 404, the site, `legacy/`, `og.png`, `resume.pdf` and the
+`_headers` security headers still work).
+
+### 2026-12-25 20:10 IST — content refresh: stealth role, Eternal as one tenure, people and notes
+
+The page still described the Nugget role as current and said "four years" at Zomato and
+Blinkit, which the dates on the same page contradict (full-time product there ran Jul 2024 to
+Dec 2025, plus a 2023 internship). A recruiter who reads both would stop trusting the rest.
+
+- Masthead: role is founding PM at a stealth startup (AI for personal finance); Nugget moves to
+  a `before` row; location Bengaluru. Meta, og and title strings follow.
+- About: turn one is past tense for Nugget and ends on the current role; turn two keeps the
+  curiosity story and adds the hours spent breaking the bot before joining; a third turn
+  ("and before ai?") tells Eternal as one company, three businesses, and the chole bhature call.
+- Systems: SYS-06 added (voice for Indian callers: pronunciation, language switching, the
+  path-corrector and planner agents). The "not X but Y" decision lines were rewritten.
+- Experience: stealth role on top; Nugget closed at Oct 2026 with the 20 to 200 team growth;
+  the internal Zomato feature name was dropped (NDA), the CV metrics stay.
+- New 04 people (hiring without a college filter, the daily listening room, "bring it back
+  tomorrow") because the brand's north star is an AI PM who owns and hires, and nothing on the
+  page showed that.
+- 03 artifacts (four placeholders, none finished) replaced by 05 notes: the LinkedIn field notes
+  scheduled from 4 Jan 2027, pending until live, plus a reading shelf.
+- Offline: hiking now from Bengaluru. Em dashes removed from prose site-wide.
+- JS: section map and order updated to eight; `?tab=artifacts` resolves to notes.
+
+Not done: `resume.pdf` and `og.png` still describe the Nugget role.
+
 ## 2026-08-20
 
 ### 2026-08-20 — page one rewritten in plain language (owner direction)

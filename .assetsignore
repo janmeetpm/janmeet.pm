@@ -1,0 +1,14 @@
+# Not part of the site. The repo root is the assets directory, so anything not listed here
+# is served publicly at janmeet.pm.
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+CLAUDE.md
+DESIGN.md
+CHANGELOG.md
+tools
+experiments
+.archive
+.DS_Store
+.wrangler
