@@ -29,7 +29,7 @@ Contact on site: hello@janmeet.pm (Cloudflare Email Routing → personal Gmail).
 
 `DESIGN.md` is the contract; read it before any visual change. Summary: six clothbound
 volumes (navy, wine, pine bookcloth, pale gold lettering, original line engravings) beside a
-short introduction. Premium and restrained (owner call, 2026-12-25: "premium, not
+short introduction, on a warm near-black ground (dark only since 2026-12-25). Premium and restrained (owner call, 2026-12-25: "premium, not
 cartoonish"). Opening a volume is the one theatrical motion on the page; everything else stays
 quiet. No mascots, bubbly type, candy colours or toy bevels.
 

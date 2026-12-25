@@ -16,20 +16,28 @@ rule here, change the CSS in the same commit.
   role (stealth), the Nugget role, and email, résumé and LinkedIn. Nothing on it needs a click.
 - **One file, no build step.** Inline CSS, SVG and JS. Google Fonts is the only external
   rendering dependency.
-- **Every colour is a token on `:root`.** Don't hardcode a hex in a rule.
+- **Text, ground and accent colours are tokens on `:root`.** Literal values are fine only for
+  material shading: shadows, cloth weave, the lining and the title-page gradient.
 
 ## Palette
 
 | token | role | value |
 |---|---|---|
-| `--sheet` | page and chapter paper | `#f4f5f1` |
-| `--stone` | shelf ground | `#e4e4df` |
-| `--ink` | primary text | `#1b2b30` |
-| `--quiet` | secondary text | `#455355` |
-| `--gilt` | foil lettering on cloth | `#f4dfae` |
+| `--stone` | shelf ground, the warm near-black the whole site sits on | `#14120f` |
+| `--sheet` | chapter paper, nav panel | `#17140f` |
+| `--ink` | primary text, warm ivory | `#ece4d4` |
+| `--quiet` | secondary text | `#b3aa99` |
+| `--rule` | link underlines and hairlines | `#8a8173` |
+| `--accent` | focus rings, the meter's needle and live stage | `#e2a65b` |
+| `--gilt` | foil lettering on cloth, the volume folio | `#f4dfae` |
 | `--dye` (per volume) | bookcloth: `.ocean` `#253c4b`, `.wine` `#572f38`, `.pine` `#27423d` | |
 
-Gold appears only as lettering and engraving on cloth. Body text stays ink on paper.
+The site is dark only (`color-scheme: dark`); there is no light mode to keep in step. Ground
+is warm, never blue-black, so the cloth and gold read as objects in low light. Every text
+colour must hold 4.5:1 on `--stone` (`--quiet` is about 8:1).
+
+Gold appears as lettering and engraving on cloth and as the small volume folio. Amber
+(`--accent`) is for state only: focus and the meter. Body text stays ivory on the dark ground.
 
 ## Type
 
