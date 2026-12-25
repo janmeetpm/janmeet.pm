@@ -46,6 +46,16 @@ is starved. The timings were measured against a synthetic clock instead.
 
 ## 2026-12-25
 
+### 2026-12-25 22:00 IST — dark theme: warm near-black ground, ivory type
+
+The whole site moves to a warm near-black ground with ivory type. The cloth spines and gold
+foil were already the strongest material on the page; on dark they read as objects on a
+shelf instead of swatches on paper. Tokens change in `:root` (`--stone`, `--sheet`, `--ink`,
+`--quiet`) and two join them: `--rule` for underlines and `--accent`, an amber kept for focus
+and the meter's live state. The opening animation's veil goes darker and the title page
+lighter so the open book still separates from the room. `og.png` is regenerated from the dark
+first screen. DESIGN.md's palette and colour rule are rewritten to match.
+
 ### 2026-12-25 21:00 IST — redesign: Editions replaces the terminal look
 
 The owner asked for an innovative design, inspired by quirky Awwwards sites, and then for
