@@ -5,10 +5,15 @@ a framework, or a package.json. `index.html` is the entire site by design.
 
 ## Owner
 
-Janmeet Singh Makkar — Founding PM, AI at Nugget (nugget.com), an enterprise AI agent
-platform inside Eternal Ltd. (Zomato / Blinkit). The site exists to support applications
-to remote AI product roles worldwide. Target audience: hiring managers and founders at
-AI-native companies.
+Janmeet Singh Makkar. Founding PM at a stealth startup (an AI assistant for personal finance)
+since November 2026. Before that, founding PM, AI at Nugget (nugget.com, Dec 2025 to Oct 2026),
+an enterprise voice-first AI agent platform inside Eternal Ltd. (Zomato / Blinkit). Blinkit,
+Zomato and Nugget were internal moves inside Eternal: the page tells them as one tenure. Lives
+in Bengaluru. Target audience: hiring managers and founders at AI-native companies.
+
+Copy rules: refer to the current company only as "stealth"; his title is founding PM (never
+"founder"); don't name Zomato's internal products or features. No em dashes in prose, no
+"not X but Y" lines, no one-line aphorism closers.
 
 Contact on site: hello@janmeet.pm (Cloudflare Email Routing → personal Gmail).
 
@@ -56,7 +61,7 @@ outlines, keep the ASCII meter's `aria-live` region.
 
 ## Structure
 
-**One page.** All seven sections are in the document at once and the nav scrolls to them;
+**One page.** All eight sections are in the document at once and the nav scrolls to them;
 `?tab=systems` still deep-links, resolving to a scroll position, and the URL keeps itself in
 step as you scroll. The nav sits in `.topbar` together with the terminal chrome as a single
 sticky unit — do not re-split them, and do not hardcode the bar's height (JS measures it into
@@ -73,13 +78,18 @@ rule tap = additive) differ.
 
 | section | id | content |
 |---|---|---|
-| 01 about | `p-about` | chat-framed intro + ASCII turn-budget meter |
-| 02 systems | `p-systems` | six problem/decision/result entries (SYS-01..06) |
-| 03 artifacts | `p-artifacts` | four public artifacts (ART-01..04) — all still placeholders |
-| 04 experience | `p-experience` | Nugget, Zomato, Blinkit, internship, IIT Ropar |
-| 05 stack | `p-stack` | six capability rows |
-| 06 offline | `p-offline` | running, hyrox, hiking, bouldering, music |
-| 07 contact | `p-contact` | email, LinkedIn, résumé as label/value rows |
+| 01 about | `p-about` | chat-framed intro (three turns) + ASCII turn-budget meter |
+| 02 systems | `p-systems` | six problem/decision/result entries from Nugget (SYS-01..06) |
+| 03 experience | `p-experience` | stealth, Nugget, Zomato, Blinkit, internship, IIT Ropar |
+| 04 people | `p-people` | hiring, the daily listening room, reviews (PPL-01..03) |
+| 05 notes | `p-notes` | LinkedIn field notes (NOTE-01..08, pending until each goes live) + reading shelf |
+| 06 stack | `p-stack` | six capability rows |
+| 07 offline | `p-offline` | running, hyrox, hiking, bouldering, music |
+| 08 contact | `p-contact` | email, LinkedIn, résumé as label/value rows |
+
+`?tab=artifacts` (the old section 03) resolves to `notes`. When a LinkedIn post goes live, turn
+its `<article class="item pending">` into an `<a class="item" href="...">` (the comment in the
+markup says how). The post calendar lives outside this repo.
 
 `/legacy/index.html` is a frozen, `noindex` snapshot of the previous solid-background tabbed
 design (commit `2118f94`), kept as a one-file revert path: copy it over `index.html` and drop
@@ -110,11 +120,11 @@ relabel them as measured results.
   Half-marathon and hyrox PBs are real and remain.
 - `STORE` is now `true`, so the light/dark choice persists.
 
-### 1. Placeholder content — the highest-value remaining change
+### 1. Placeholder content (replaced 2026-12-25)
 
-All four ART entries read `● in progress` with `href="#"`. Filling at least one is the
-most valuable change possible to this site. Until then it argues for the owner's
-thinking but every claim terminates at "trust me".
+The four ART placeholders are gone. Section 05 notes lists the LinkedIn field notes, each
+pending until its post is live; linking them as they publish is now the highest-value change.
+`resume.pdf` and `og.png` still describe the Nugget role and need regenerating.
 
 ### 2. Assets — done 2026-08-18
 
@@ -131,13 +141,19 @@ deploy — the outputs are committed.
 
 ## Deployment
 
-Cloudflare Pages, connected to the GitHub repo `janmeetpm/janmeet.pm`. No build command,
-output directory `/`. Every push to `main` redeploys. `_headers` sets baseline security
-headers — it is Cloudflare Pages config, not a build step.
+Cloudflare Workers static assets (not Pages), Worker `janmeet-pm`, connected to the GitHub repo
+`janmeetpm/janmeet.pm`. Pushes to `main` run `npx wrangler deploy`; other branches run
+`npx wrangler versions upload` as previews. Both read `wrangler.jsonc`, which serves the repo
+root as static assets. `_headers` sets baseline security headers (Workers assets config, not a
+build step).
 
-Files served besides `index.html`: `bg-grey.jpg` (the backdrop), `og.png`,
-`favicon.ico`, `resume.pdf`, `legacy/index.html`. `tools/` and `experiments/` are not part of the deploy — `experiments/`
-is gitignored entirely.
+**The repo is public and the repo root is the assets directory**, so anything not listed in
+`.assetsignore` is served at janmeet.pm. Repo docs (`CLAUDE.md`, `DESIGN.md`, `CHANGELOG.md`),
+`tools/`, `experiments/` and the wrangler files are ignored there; a new non-site file must be
+added to it. Nothing private belongs in any file in this repo.
+
+Files served: `index.html`, `bg-grey.jpg`, `og.png`, `favicon.ico`, `resume.pdf`,
+`legacy/index.html`.
 
 ## Git identity
 

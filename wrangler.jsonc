@@ -1,0 +1,10 @@
+// Cloudflare Workers static assets. No Worker script, no build step: the repo root is served
+// as-is, minus what .assetsignore lists. Read by `wrangler deploy` (main) and
+// `wrangler versions upload` (branch previews).
+{
+  "name": "janmeet-pm",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./"
+  }
+}

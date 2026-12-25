@@ -218,7 +218,7 @@ Replace the image only through `tools/prepare-backdrop.py`, which enforces greys
 band, the resize and EXIF stripping — then re-measure. Dropping a camera-original JPEG in
 place will look fine at the masthead and fail at the bottom of the page.
 
-## Structure: one page, seven sections
+## Structure: one page, eight sections
 
 The six section panels and the contact block are **all in the document at once**, stacked, in
 `?tab=` order. There are no tabs any more:
@@ -268,7 +268,7 @@ sheen and the active-tab glow, nothing more. Do not make an affordance *depend* 
 | ≤620px | entry grids collapse to one column; nav becomes a hamburger drawer; **sections fold**; a scroll-progress line appears on the top bar; contact rows go full width; the redundant statusline cell is hidden |
 | ≤340px | (nothing — the former two-column nav grid was replaced by the drawer) |
 
-**Sections fold, on the phone only.** Seven stacked sections is ~12 screens of scroll at
+**Sections fold, on the phone only.** Eight stacked sections is ~13 screens of scroll at
 375px, and the shape of the site — how many sections there are, what they are — was only
 legible after scrolling all of it. Folded it opens at ~2.7 screens: a listing you can read at
 a glance and expand a row at a time. Desktop is deliberately untouched.
