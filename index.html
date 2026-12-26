@@ -96,10 +96,12 @@ figcaption{text-align:center;margin-top:5.4cqw;font:italic 400 clamp(17px,1.4vw,
 .number{font:400 3.4cqw var(--serif);margin-top:5.1cqw;line-height:1}
 .stamp{writing-mode:vertical-rl;font:500 4.95cqw/1 var(--serif);white-space:nowrap;letter-spacing:-.005em;word-spacing:.032em;margin-top:6.6cqw}
 .die{display:block;width:9.9cqw;margin:auto 0 5.7cqw;filter:drop-shadow(0 1px .4px #100b075c)}
+/* Pointing at a volume pulls it off the shelf by its top edge; the rest sink back and dim. */
 @media(hover:hover){
- .book:hover{z-index:2}
- .book:hover .spine{transform:translateY(-1.15%)}
- .spine{transition:transform .35s cubic-bezier(.2,.7,.22,1)}
+ .spine{transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.22,1),filter .5s cubic-bezier(.2,.7,.22,1),box-shadow .5s}
+ .book:hover,.book:focus-visible{z-index:2}
+ .book:hover .spine,.book:focus-visible .spine{transform:perspective(900px) translateY(-1.6%) rotateX(-5deg) scale(1.04);filter:brightness(1.07);box-shadow:inset 0 1px 1px #ffffff4f,inset 0 -2px 2px #0007,0 2.6cqw 3.4cqw -1cqw #000d}
+ .library:has(.book:hover) .book:not(:hover) .spine,.library:has(.book:focus-visible) .book:not(:focus-visible) .spine{transform:scale(.95);filter:brightness(.6) saturate(.85)}
 }
 .chapter{display:grid;grid-template-columns:24% 65%;gap:7%;padding:70px 0 120px;align-items:start}
 aside{position:sticky;top:40px;align-self:start}
@@ -153,6 +155,37 @@ footer{margin-top:80px;justify-content:space-between}
 .budget ol{padding:0;margin:0}
 .budget li[data-active]{color:var(--accent);font-weight:600}
 .caption{font-size:15px}
+/* Chapter figures: small diagrams that play once when they come into view. Final state is the default. */
+.fig{margin:30px 0 10px;padding:26px 28px 22px;background:#1c1914;border:1px solid #2c271f;font-family:var(--sans)}
+.fig .fig-h{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);margin:0 0 18px}
+.fig figcaption{margin-top:16px;text-align:left;font:italic 400 18px/1.4 var(--serif);color:var(--quiet)}
+@media(max-width:620px){.fig{padding:20px 18px 16px}.fig figcaption{font-size:16px}.flow circle{r:24px}.flow .num{font-size:27px;translate:0 3px}.flow .note{font-size:27px}.curve text{font-size:30px}}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fig svg text{font-family:var(--serif)}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.rules li{display:grid;grid-template-columns:30px 1fr;align-items:center;position:relative;font:400 15px/1 var(--serif);color:var(--quiet)}
+.rules i{display:block;height:4px;width:var(--w);background:linear-gradient(90deg,#b3aa9970,#b3aa9922);border-radius:2px}
+.rules b{position:absolute;left:30px;right:6%;top:50%;height:1px;background:var(--accent);transform-origin:left}
+.rules .lost{opacity:.35;transition:opacity .5s ease calc(.5s + var(--k) * .14s)}
+.rules .lost b{transition:transform .55s cubic-bezier(.4,0,.2,1) calc(.5s + var(--k) * .14s)}
+.curve .line{fill:none;stroke:var(--gilt);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.8s cubic-bezier(.45,0,.2,1) .4s}
+.curve .axis{fill:none;stroke:var(--rule);stroke-width:1}
+.curve text{fill:var(--ink);font-style:italic;font-size:20px}
+.curve .late{transition:opacity .5s ease 2.1s}
+.flow .base{fill:none;stroke:#5d574d;stroke-width:1.2;stroke-dasharray:3 5}
+.flow .trace{fill:none;stroke:var(--gilt);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 2.8s linear .4s}
+.flow circle{fill:var(--gilt);stroke:var(--gilt);stroke-width:1.2;transition:fill .3s,stroke .3s;transition-delay:calc(.4s + var(--t))}
+.flow .num{fill:#1c1914;font-size:18px;text-anchor:middle;transition:fill .3s;transition-delay:calc(.4s + var(--t))}
+.flow .skip circle{fill:#1c1914;stroke:var(--accent);stroke-dasharray:4 3}
+.flow .skip .num{fill:var(--accent)}
+.flow .note{fill:var(--accent);font-style:italic;font-size:17px;text-anchor:middle;transition:opacity .3s;transition-delay:calc(.4s + var(--t))}
+html.ready .fig:not(.play) *{transition:none!important}
+html.ready .fig:not(.play) .lost{opacity:1}
+html.ready .fig:not(.play) .lost b{transform:scaleX(0)}
+html.ready .fig:not(.play) .line,html.ready .fig:not(.play) .trace{stroke-dashoffset:1}
+html.ready .fig:not(.play) .late,html.ready .fig:not(.play) .note{opacity:0}
+html.ready .fig:not(.play) .flow circle{fill:#1c1914;stroke:#8a8173;stroke-dasharray:none}
+html.ready .fig:not(.play) .flow .num{fill:var(--quiet)}
 @media(max-width:940px){
  header,main{width:90%}.byline{font-size:15px;gap:16px}
  .author .role{margin:18px 0 16px}.author p{font-size:16px}
@@ -187,7 +220,7 @@ footer{margin-top:80px;justify-content:space-between}
  .budget h3 span{font-size:36px}
 }
 @media(max-width:360px){.library{height:105cqw}.byline{gap:12px;font-size:14px}header>nav{gap:12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.book:hover .spine{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.spine{transform:none!important}}
 
 /* A cloth board, a spine at right angles to it, and the paper underneath. */
 .opening{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
@@ -259,7 +292,7 @@ footer{margin-top:80px;justify-content:space-between}
  <nav aria-label="Chapter index"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a></nav></aside>
  <div class="page">
  <h2 tabindex="-1" id="title-systems">The four questions</h2>
- <article id="owns"><h3>So what do you actually own?</h3><p>The parts of an AI agent that decide whether it works. At <a class="ext" href="https://www.nugget.com/" target="_blank" rel="noopener">Nugget</a>, a business inside Eternal (the group behind Zomato and Blinkit), I was the founding AI product manager on an agent that ran a company's customer support, in chat and over the phone.</p><p>I owned the pieces that decide the outcome: the one that works out what step to take next, the one that looks up the company's own policies before it answers, the one that picks which AI model handles which conversation and what that costs, and the tests that catch the agent doing something it shouldn't before a customer does.</p><p><strong>Four questions run all of it: does it follow the rules, is it fast enough, what does one conversation cost, and how much of it have we actually tested.</strong> Now I'm asking the same four questions from zero, as the founding PM at a stealth startup building a proactive AI agent for people's money.</p></article><h3 class="part">Six decisions at Nugget</h3><p class="intro">All six come from the voice and chat agent platform at Nugget. Each starts with the decision, because that is what carries over to a new domain; the metric only shows I stayed long enough to see it land.</p><article id="testing"><h3>An eval harness for agents that fail silently</h3><p>An agent doesn't crash when it goes wrong. It skips a step, sounds fluent, and the task still looks complete. A score for the whole conversation can't see that.</p><p><strong>Score each workflow node instead of the whole conversation.</strong> A versioned test-case suite, adversarial "antibot" prompts written to push the agent off-flow, and a rubric that reports which workflow nodes get skipped in each batch. Regression gating stops a prompt fix from breaking a case that was already solved.</p><p>Failure frequency turned into a ranked fix list. Regressions get caught before a tenant finds them.</p></article><article id="rules"><h3>Raising instruction adherence without a bigger model</h3><p>Enterprise agents fail on adherence long before they fail on intelligence. Give a policy prompt twelve rules and it reliably loses rules four through nine somewhere mid-conversation.</p><p><strong>Fix adherence in the architecture before rewording the prompt.</strong> Split monolithic prompts into explicit flow nodes with their own context, constrain tool schemas so the model can't improvise a shape, put deterministic guardrails on the branches that carry real risk, and let node-level evals point at exactly which rule is being dropped.</p><p>Off-policy behaviour became a list we could measure and work through, where before it was a reason to pay for a more expensive model.</p></article><article id="cost"><h3>Making cost per interaction a roadmap constraint</h3><p>An agent's unit economics are set at the architecture layer. If revenue per inference doesn't clear cost per interaction at real concurrency, no product work further down saves it.</p><p><strong>Judge every option on the cost-latency curve at real concurrency.</strong> Comparative simulations across model choice, speech vendors and pipeline configuration, with cheap traffic routed to small models and the frontier model kept for the turns that need it.</p><p>Cut the per-minute production cost of the full stack to <b>a fraction of where it started</b>, which changed which customer segments we could afford to serve at all.</p></article><article id="knowledge"><h3>Grounding that non-engineers can own</h3><p>Most off-policy answers trace back to missing or stale knowledge, and every knowledge fix went through engineering, so the people who knew the policy couldn't apply it.</p><p><strong>Ship the knowledge layer as a product surface.</strong> Document ingestion, entity and relationship extraction into a knowledge graph, versioned KB updates and retrieval at answer time, behind an interface a tenant ops team can run without a deploy.</p><p>Off-policy responses fell, and knowledge ownership moved to the teams closest to the policy.</p></article><p class="cross">Continue with <a href="#speed">speech models</a> and <a href="#callers">a voice agent for Indian callers</a>.</p>
+ <article id="owns"><h3>So what do you actually own?</h3><p>The parts of an AI agent that decide whether it works. At <a class="ext" href="https://www.nugget.com/" target="_blank" rel="noopener">Nugget</a>, a business inside Eternal (the group behind Zomato and Blinkit), I was the founding AI product manager on an agent that ran a company's customer support, in chat and over the phone.</p><p>I owned the pieces that decide the outcome: the one that works out what step to take next, the one that looks up the company's own policies before it answers, the one that picks which AI model handles which conversation and what that costs, and the tests that catch the agent doing something it shouldn't before a customer does.</p><p><strong>Four questions run all of it: does it follow the rules, is it fast enough, what does one conversation cost, and how much of it have we actually tested.</strong> Now I'm asking the same four questions from zero, as the founding PM at a stealth startup building a proactive AI agent for people's money.</p></article><h3 class="part">Six decisions at Nugget</h3><p class="intro">All six come from the voice and chat agent platform at Nugget. Each starts with the decision, because that is what carries over to a new domain; the metric only shows I stayed long enough to see it land.</p><article id="testing"><h3>An eval harness for agents that fail silently</h3><p>An agent doesn't crash when it goes wrong. It skips a step, sounds fluent, and the task still looks complete. A score for the whole conversation can't see that.</p><p><strong>Score each workflow node instead of the whole conversation.</strong> A versioned test-case suite, adversarial "antibot" prompts written to push the agent off-flow, and a rubric that reports which workflow nodes get skipped in each batch. Regression gating stops a prompt fix from breaking a case that was already solved.</p><figure class="fig" data-fig><p class="fig-h">One batch, scored node by node</p><svg class="flow" viewBox="0 0 600 190" role="img" aria-label="Eight workflow nodes scored in turn; nodes four and six were skipped"><path class="base" d="M70 50H530V140H70"/><path class="trace" pathLength="1" d="M70 50H530V140H70"/><g class="node" style="--t:0s"><circle cx="70" cy="50" r="17"/><text class="num" x="70" y="56">1</text></g><g class="node" style="--t:0.425s"><circle cx="223" cy="50" r="17"/><text class="num" x="223" y="56">2</text></g><g class="node" style="--t:0.85s"><circle cx="377" cy="50" r="17"/><text class="num" x="377" y="56">3</text></g><g class="node skip" style="--t:1.275s"><circle cx="530" cy="50" r="17"/><text class="num" x="530" y="56">4</text><text class="note" x="530" y="20">skipped</text></g><g class="node" style="--t:1.525s"><circle cx="530" cy="140" r="17"/><text class="num" x="530" y="146">5</text></g><g class="node skip" style="--t:1.95s"><circle cx="377" cy="140" r="17"/><text class="num" x="377" y="146">6</text><text class="note" x="377" y="184">skipped</text></g><g class="node" style="--t:2.375s"><circle cx="223" cy="140" r="17"/><text class="num" x="223" y="146">7</text></g><g class="node" style="--t:2.8s"><circle cx="70" cy="140" r="17"/><text class="num" x="70" y="146">8</text></g></svg><figcaption>An illustrative run. Each node gets its own score, so a skipped step shows up.</figcaption></figure><p>Failure frequency turned into a ranked fix list. Regressions get caught before a tenant finds them.</p></article><article id="rules"><h3>Raising instruction adherence without a bigger model</h3><p>Enterprise agents fail on adherence long before they fail on intelligence. Give a policy prompt twelve rules and it reliably loses rules four through nine somewhere mid-conversation.</p><figure class="fig" data-fig><p class="fig-h">A policy prompt, twelve rules</p><ol class="rules" aria-hidden="true"><li><span>1</span><i style="--w:78%"></i></li><li><span>2</span><i style="--w:64%"></i></li><li><span>3</span><i style="--w:86%"></i></li><li class="lost" style="--k:0"><span>4</span><i style="--w:58%"></i><b></b></li><li class="lost" style="--k:1"><span>5</span><i style="--w:72%"></i><b></b></li><li class="lost" style="--k:2"><span>6</span><i style="--w:90%"></i><b></b></li><li class="lost" style="--k:3"><span>7</span><i style="--w:66%"></i><b></b></li><li class="lost" style="--k:4"><span>8</span><i style="--w:80%"></i><b></b></li><li class="lost" style="--k:5"><span>9</span><i style="--w:54%"></i><b></b></li><li><span>10</span><i style="--w:74%"></i></li><li><span>11</span><i style="--w:62%"></i></li><li><span>12</span><i style="--w:84%"></i></li></ol><figcaption>Rules four through nine, lost somewhere mid-conversation.</figcaption></figure><p><strong>Fix adherence in the architecture before rewording the prompt.</strong> Split monolithic prompts into explicit flow nodes with their own context, constrain tool schemas so the model can't improvise a shape, put deterministic guardrails on the branches that carry real risk, and let node-level evals point at exactly which rule is being dropped.</p><p>Off-policy behaviour became a list we could measure and work through, where before it was a reason to pay for a more expensive model.</p></article><article id="cost"><h3>Making cost per interaction a roadmap constraint</h3><p>An agent's unit economics are set at the architecture layer. If revenue per inference doesn't clear cost per interaction at real concurrency, no product work further down saves it.</p><p><strong>Judge every option on the cost-latency curve at real concurrency.</strong> Comparative simulations across model choice, speech vendors and pipeline configuration, with cheap traffic routed to small models and the frontier model kept for the turns that need it.</p><figure class="fig" data-fig><p class="fig-h">Per-minute cost, full stack</p><svg class="curve" viewBox="0 0 600 220" role="img" aria-label="A cost curve falling from where it started to a fraction of it"><path class="axis" d="M24 14V200H590"/><path class="line" pathLength="1" d="M44 42C164 46 214 132 322 154S502 180 572 182"/><circle cx="44" cy="42" r="5" fill="#f4dfae"/><text x="60" y="30">Where it started</text><g class="late"><circle cx="572" cy="182" r="5" fill="#e2a65b"/><text x="566" y="166" text-anchor="end">A fraction of it</text></g></svg><figcaption>Illustrative shape, not the real curve.</figcaption></figure><p>Cut the per-minute production cost of the full stack to <b>a fraction of where it started</b>, which changed which customer segments we could afford to serve at all.</p></article><article id="knowledge"><h3>Grounding that non-engineers can own</h3><p>Most off-policy answers trace back to missing or stale knowledge, and every knowledge fix went through engineering, so the people who knew the policy couldn't apply it.</p><p><strong>Ship the knowledge layer as a product surface.</strong> Document ingestion, entity and relationship extraction into a knowledge graph, versioned KB updates and retrieval at answer time, behind an interface a tenant ops team can run without a deploy.</p><p>Off-policy responses fell, and knowledge ownership moved to the teams closest to the policy.</p></article><p class="cross">Continue with <a href="#speed">speech models</a> and <a href="#callers">a voice agent for Indian callers</a>.</p>
  <footer><a href="#collection">Collection</a><a href="#voice">Read next / Is it fast enough?</a></footer>
  </div>
 </section>
@@ -437,7 +470,7 @@ const chapters = all('.chapter');
 
 // The static edition contains every chapter. Enhance ordinary fragment links
 // so each one also works as a standalone reading view.
-let lastBook, opening;
+let lastBook, opening, autoRun;
 function render(id, moveFocus=true){
   const target=document.getElementById(id);
   const chapter=target?.closest('.chapter');
@@ -449,6 +482,9 @@ function render(id, moveFocus=true){
     else a.removeAttribute('aria-current');
   }
   document.title=(chapter ? chapter.querySelector('h2').textContent+' | ' : '')+'Janmeet Singh Makkar | AI product manager for agents, from the harness to the evals';
+  // Volume II runs one turn on the meter by itself, after the opening has settled.
+  clearTimeout(autoRun);
+  if(chapter?.id==='voice') autoRun=setTimeout(()=>{if(!one('#voice').hidden) run.onclick()},opening?1300:600);
   if(chapter){
     const heading=target.querySelector('h2,h3') || chapter.querySelector('h2');
     if(moveFocus){
@@ -502,11 +538,11 @@ function openBook(link){
   leaf.append(volume,cover.querySelector('span').cloneNode(true),copy.querySelector('.die').cloneNode(true));
   Object.assign(binding.style,{width:w+'px',height:h+'px',left:x+'px',top:y+'px'});
   binding.style.setProperty('--dye',getComputedStyle(link).getPropertyValue('--dye'));
-  copy.style.width=rect.width*h/rect.height+'px';
+  copy.style.width=spine.offsetWidth*h/spine.offsetHeight+'px';
   for(const child of copy.children){
     const original=spine.querySelector('.'+child.classList[0]);
     const css=getComputedStyle(original);
-    for(const k of ['fontSize','marginTop','marginBottom','width']) child.style[k]=parseFloat(css[k])*h/rect.height+'px';
+    for(const k of ['fontSize','marginTop','marginBottom','width']) child.style[k]=parseFloat(css[k])*h/spine.offsetHeight+'px';
   }
   binding.prepend(copy);
   document.body.append(stage);
@@ -611,6 +647,17 @@ run.onclick=()=>{
   frame=requestAnimationFrame(sweep);
 };
 select('voice');
+// Figures play as they come into view and reset when they leave, so the next visit plays again.
+const figures=all('[data-fig]');
+if('IntersectionObserver' in window){
+  const watch=new IntersectionObserver(entries=>{
+    for(const e of entries){
+      if(e.intersectionRatio>=.45) e.target.classList.add('play');
+      else if(!e.isIntersecting) e.target.classList.remove('play');
+    }
+  },{threshold:[0,.45]});
+  for(const figure of figures) watch.observe(figure);
+}else for(const figure of figures) figure.classList.add('play');
 document.documentElement.classList.add('ready');
 const tab=new URLSearchParams(location.search).get('tab');
 const initial=location.hash.slice(1) || (tab==='artifacts'?'notes':tab);
