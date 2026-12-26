@@ -9,7 +9,9 @@ rule here, change the CSS in the same commit.
 
 - **One showpiece.** Opening a volume (the book turns to its front board, then opens at the
   hinge to a title page, about 1.3 s) is the only theatrical motion. No scroll reveals, no
-  hover animations on every element, no second animated feature.
+  hover animations on every element, no second animated feature. Two quieter exceptions, both
+  owner calls on 2026-12-26: the shelf hover (see Motion), and diagrams inside chapters that
+  play once as they come into view (see Figures).
 - **Premium, not cartoonish** (owner, 2026-12-25). No mascots, eyes, bubbly or rounded display
   type, candy colours, plastic bevels or emoji-like icons.
 - **The first screen places him in five seconds:** name, the one-line positioning, the current
@@ -57,14 +59,28 @@ spine, cover and title page. Keep the weave soft: heavy vertical banding reads a
 ## Motion
 
 - The opening uses CSS perspective and a single eased sequence. The Contents menu skips it.
+- Hover on the shelf (pointer devices only, and keyboard focus): the pointed-at volume is pulled
+  out by its top edge (lifted, tilted toward the reader, a deeper shadow) while the other five
+  shrink slightly and dim, about 0.5 s. It is the prelude to the opening, not a second showpiece;
+  nothing else on the page animates on hover. Reduced motion keeps the dimming and drops the movement.
 - `prefers-reduced-motion`: chapters open immediately and the meter needle stays still
   (stages highlight instead).
 - Escape returns to the collection; browser back and forward move between chapters.
 
+## Figures (Volume I)
+
+Three engraved diagrams on `#1c1914` panels, each one illustrating its article: twelve rules
+where four to nine are struck out, the per-minute cost curve drawing down, and a run through
+eight workflow nodes with two skipped. Each plays once when about half of it is on screen and
+resets when it leaves, so the next visit plays again. Their final state is the CSS default, so
+without JavaScript, or with reduced motion, they appear finished. All three are illustrative and
+their captions say so; none carries a number that could read as a result.
+
 ## The meter (Volume II)
 
 An engraved 0 to 1,200 ms scale with a fine needle and four stage segments. Voice and Text
-modes, and a Run turn control. The numbers are illustrative and the caption says so.
+modes, and a Run turn control. It runs one turn by itself shortly after Volume II opens. The
+numbers are illustrative and the caption says so.
 
 ## Accessibility invariants
 
