@@ -54,7 +54,7 @@ it.
 ## Outstanding work
 
 - `resume.pdf` still describes the Nugget role.
-- `favicon.ico` is still the terminal design's amber cursor; `tools/make-favicon.py` draws it.
+- `favicon.ico` (16/32/48) and `apple-touch-icon.png` (180) are the masthead Bitmoji, cropped to the head for the tab: `python3 tools/make-favicon.py`.
 - Not yet measured on a physical mid-range Android phone.
 
 `og.png` is a 1200x630 screenshot of the first screen, with Volume III staged in its hover pose: `sh tools/make-og.sh`. Bump the `?v=` on `og:image` when it changes, so unfurl caches refetch it.
@@ -72,7 +72,7 @@ build step).
 `tools/`, `experiments/` and the wrangler files are ignored there; a new non-site file must be
 added to it. Nothing private belongs in any file in this repo.
 
-Files served: `index.html`, `og.png`, `avatar.webp`, `avatar-wave.webp`, `favicon.ico`, `resume.pdf`, `legacy/index.html`,
+Files served: `index.html`, `og.png`, `avatar.webp`, `avatar-wave.webp`, `favicon.ico`, `apple-touch-icon.png`, `resume.pdf`, `legacy/index.html`,
 `bg-grey.jpg` (only the terminal design used it; see Structure).
 
 ## Git identity
