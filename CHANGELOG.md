@@ -46,6 +46,16 @@ is starved. The timings were measured against a synthetic clock instead.
 
 ## 2026-12-26
 
+### 2026-12-26 19:20 — favicon is the Bitmoji
+
+The tab icon was still the terminal design's amber cursor, an orange box that matched nothing
+on the Editions site. `favicon.ico` now holds the Bitmoji's head (turban, face, beard) on a
+transparent ground at 16, 32 and 48px; the shoulders are cut because they are noise at 16px.
+`apple-touch-icon.png` (180px) keeps the shoulders on the site's dark ground, since iOS fills
+transparency with black, and both pages now link it. `tools/make-favicon.py` is rewritten: no
+PIL here, so it draws in headless Chrome from `avatar.webp` (cropped, downsampled in halving
+steps so 16px stays legible) and packs the PNGs into the ICO itself.
+
 ### 2026-12-26 19:40 — his Bitmoji replaces the JSM monogram
 
 The drawn JSM imprint in the top corner read as awkward. Three replacements were tried the same
