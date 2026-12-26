@@ -10,10 +10,10 @@
 <meta property="og:description" content="Founding PM at a stealth startup building a proactive AI agent for personal finance that can use a computer on your behalf. Before that, founding AI PM at Nugget inside Eternal.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://janmeet.pm">
-<meta property="og:image" content="https://janmeet.pm/og.png">
+<meta property="og:image" content="https://janmeet.pm/og.png?v=2026-12-26">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Janmeet Singh Makkar, beside six clothbound volumes with gold titles.">
+<meta property="og:image:alt" content="Janmeet Singh Makkar, beside six clothbound volumes with gold titles, one pulled off the shelf.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://janmeet.pm">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -48,7 +48,14 @@ header{justify-content:space-between;min-height:110px;position:relative;z-index:
 header>nav{gap:clamp(22px,3.25vw,52px)}
 header a,summary,.back,aside nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
 .maker{gap:22px}
-.imprint{width:53px;height:auto}
+/* His Bitmoji in a thin gilt ring; pointing at it swaps to the waving one. */
+.imprint{position:relative;width:52px;height:52px;border-radius:50%;flex:none;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2a241c,#110f0c);box-shadow:0 0 0 1.5px var(--stone),0 0 0 2.5px #f4dfae8c,0 6px 14px -6px #000;transition:box-shadow .4s}
+.imprint img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .25s,transform .4s cubic-bezier(.2,.7,.22,1)}
+.imprint .wave{opacity:0}
+.maker:hover .imprint,.maker:focus-visible .imprint{box-shadow:0 0 0 1.5px var(--stone),0 0 0 2.5px var(--gilt),0 6px 14px -6px #000}
+.maker:hover .imprint img,.maker:focus-visible .imprint img{transform:translateY(-2px) scale(1.04)}
+.maker:hover .imprint .wave,.maker:focus-visible .imprint .wave{opacity:1}
+.maker:hover .imprint img:first-child,.maker:focus-visible .imprint img:first-child{opacity:0}
 .contents{position:relative}
 summary{list-style:none;gap:8px}
 summary::-webkit-details-marker{display:none}
@@ -196,7 +203,7 @@ html.ready .fig:not(.play) .flow .num{fill:var(--quiet)}
  header{min-height:78px}
  .maker span,header>nav>a:nth-child(2){display:none}
  header>nav{gap:20px;font-size:15px}
- .imprint{width:38px}
+ .imprint{width:42px;height:42px}
  #collection{display:block;padding:34px 0 48px;min-height:0}
  .author{padding:0}
  h1{font-size:clamp(48px,13.7vw,76px)}
@@ -250,10 +257,7 @@ html.ready .fig:not(.play) .flow .num{fill:var(--quiet)}
 </head>
 <body>
 <header>
- <a class="maker" href="#collection" aria-label="Janmeet Singh Makkar, collection"><svg class="imprint" aria-hidden="true" viewBox="0 0 68 56" fill="none" stroke="currentColor">
-<path stroke-width="1.35" d="M7 15H24M15 15V42C15 56 2 53 4 45M20 48H30M25 48V15L40 49L54 15V48M48 48H64M54 15H64M42 12C42 -2 22 1 26 12C29 20 46 18 45 28Q44 37 33 34"/>
-<path stroke-width="3.4" d="M16 15V42Q16 49 11 51M26 15L41 46M56 15V48M28 6C19 18 51 17 43 31"/>
-<circle cx="4" cy="45" r="1.7" fill="currentColor"/></svg><span>Bengaluru, India</span></a>
+ <a class="maker" href="#collection" aria-label="Janmeet Singh Makkar, collection"><span class="imprint"><img src="avatar.webp" width="52" height="52" alt=""><img class="wave" src="avatar-wave.webp" width="52" height="52" alt=""></span><span>Bengaluru, India</span></a>
  <nav aria-label="Portfolio"><a href="#experience">Experience</a><a href="#notes">Field notes</a><a href="#contact">Contact</a><details class="contents"><summary>Contents <svg width="11" height="7" viewBox="0 0 11 7" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></summary><nav aria-label="All sections"><a href="#systems">The four questions</a><a href="#voice">Is it fast enough?</a><a href="#listening">The daily listening room</a><a href="#people">How I hire</a><a href="#breakfast">The chole bhature call</a><a href="#reading">Reading &amp; field notes</a><div><a href="#experience">Experience</a><a href="#about">About me</a><a href="#stack">Technical stack</a><a href="#notes">Field notes</a><a href="#offline">Offline</a><a href="#contact">Contact</a></div></nav></details></nav>
 </header>
 <main>

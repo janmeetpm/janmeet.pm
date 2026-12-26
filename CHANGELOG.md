@@ -46,6 +46,30 @@ is starved. The timings were measured against a synthetic clock instead.
 
 ## 2026-12-26
 
+### 2026-12-26 19:40 — his Bitmoji replaces the JSM monogram
+
+The drawn JSM imprint in the top corner read as awkward. Three replacements were tried the same
+evening: a photo cameo from his Instagram, then an original blocky SVG figure (blink, sway, hover
+wave), then, at his pick, his own Bitmoji, which he judged the better likeness, turban included.
+Two poses are cut from the Bitmoji screen he shared: the smiling one he had selected at rest
+(`avatar.webp`) and the waving one on hover or focus (`avatar-wave.webp`), crossfaded and lifted
+2px. Each is a 248px WebP of about 9 KB, its light backdrop removed by a flood fill from the rim
+(edge pixels feathered, a pale fringe eroded) so it sits on the page's dark ground inside the
+same gilt ring, 52px (42px on phones). The cut-out was done in a throwaway page in headless
+Chrome; nothing of it is in `tools/`. Reduced motion keeps the swap but drops the transition.
+`og.png` rebuilt so the card carries the Bitmoji.
+
+### 2026-12-26 16:59 — `og.png` shows the shelf hover
+
+The link card was the shelf at rest, so it no longer showed the one new thing about the
+first screen. `tools/make-og.sh` now stages the hover, since a headless screenshot has no
+pointer: it writes a throwaway copy of the page that marks one volume `og-pull` and repeats
+the hover rules for that class, screenshots it, and deletes it. Volume III is the default
+because it sits mid-shelf and keeps the card balanced; `sh tools/make-og.sh 1` pulls Volume I
+and `0` gives the resting shelf. `og:image` carries `?v=2026-12-26` so LinkedIn and Slack
+fetch the new card instead of a cached one, and the alt text says a volume is pulled out.
+`.og-render.html` is git- and assets-ignored in case a run dies before cleanup.
+
 ### 2026-12-26 — Volume I figures and an auto-running meter
 
 The diagrams from the scroll prototype (experiments/08-cinematic) read better than the prose

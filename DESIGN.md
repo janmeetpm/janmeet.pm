@@ -56,6 +56,11 @@ Bookcloth is two directions of woven thread (CSS gradients) plus a tiled SVG gra
 pale gold with a shallow pressed edge. Each volume has its own geometric engraving, repeated on
 spine, cover and title page. Keep the weave soft: heavy vertical banding reads as cheap.
 
+The masthead mark is his own Bitmoji (`avatar.webp`), cut out onto the dark ground in a thin
+gilt ring. Pointing at it crossfades to the waving pose (`avatar-wave.webp`), lifted 2px. His
+call on 2026-12-26, over a photo cameo and a drawn toy figure, and against the earlier
+no-mascot note, so keep it to the corner and keep it small.
+
 ## Motion
 
 - The opening uses CSS perspective and a single eased sequence. The Contents menu skips it.

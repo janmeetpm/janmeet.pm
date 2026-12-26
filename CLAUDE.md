@@ -57,7 +57,7 @@ it.
 - `favicon.ico` is still the terminal design's amber cursor; `tools/make-favicon.py` draws it.
 - Not yet measured on a physical mid-range Android phone.
 
-`og.png` is a 1200x630 screenshot of the first screen: `sh tools/make-og.sh`.
+`og.png` is a 1200x630 screenshot of the first screen, with Volume III staged in its hover pose: `sh tools/make-og.sh`. Bump the `?v=` on `og:image` when it changes, so unfurl caches refetch it.
 
 ## Deployment
 
@@ -72,7 +72,7 @@ build step).
 `tools/`, `experiments/` and the wrangler files are ignored there; a new non-site file must be
 added to it. Nothing private belongs in any file in this repo.
 
-Files served: `index.html`, `og.png`, `favicon.ico`, `resume.pdf`, `legacy/index.html`,
+Files served: `index.html`, `og.png`, `avatar.webp`, `avatar-wave.webp`, `favicon.ico`, `resume.pdf`, `legacy/index.html`,
 `bg-grey.jpg` (only the terminal design used it; see Structure).
 
 ## Git identity

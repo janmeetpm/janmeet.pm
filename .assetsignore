@@ -12,3 +12,4 @@ experiments
 .archive
 .DS_Store
 .wrangler
+.og-render.html
